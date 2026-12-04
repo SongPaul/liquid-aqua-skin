@@ -166,7 +166,7 @@ The bean card shows the coffee in use with the same rest badge as the bean page 
 
 The right column is as tall as the screen, so the take bar, the grinder card and the XDOSING tabs are paid for by the bean card. It gives up whole lines, never half of one: the facts go a row at a time, the second row first, so no more than a row's worth of room is left empty, and the name and the line with the rest badge and origin stay. With XDOSING the bean tab is the name and that line alone, with **Change bean** on the tab row.
 
-The last-shot card shows that shot's profile and, beside it on the same line, the bean it was pulled with (coffee · roaster, cut short when long, whole in the tooltip); then dose, yield, ratio and time, each with its unit beside it. The list icon (Shot Log) opens the [shot log](#shot-log). When the [shot feedback](#shot-feedback) finds a yield or time that is off, that number turns amber with a small arrow (short or long). Channelling, a grind that reads coarse or fine, and a temperature that was off are named in a small tag beside the profile; tapping it opens the shot log.
+The last-shot card shows that shot's profile and, on a second line under it, the bean it was pulled with (coffee · roaster, cut short when long, whole in the tooltip); the card title appears only while there is no shot yet. Then dose, yield, ratio and time, each with its unit beside it. The list icon (Shot Log) opens the [shot log](#shot-log). When the [shot feedback](#shot-feedback) finds a yield or time that is off, that number turns amber with a small arrow (short or long). Channelling, a grind that reads coarse or fine, and a temperature that was off are named in a small tag beside the profile; tapping it opens the shot log.
 
 ---
 

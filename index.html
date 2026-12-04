@@ -3489,7 +3489,9 @@ body.night .bean-rest.resting,body.night .bean-rest.fading{color:#fcd34d}
 .app .bean-info.dz-on .list-btn,.app .dz-tabs .list-btn{width:36px;height:36px;min-width:36px;min-height:36px}
 .list-btn .ico-list{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .list-btn:active{transform:scale(.92)}
-.ls-bean{flex:0 1 auto;min-width:0;max-width:45%;font-size:14px;font-weight:600;color:var(--la-accent-ink);background:var(--la-accent-soft);border-radius:999px;padding:0 10px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0}
+.ls-id{flex:1 1 0;min-width:7em;display:flex;flex-direction:column;justify-content:center;min-height:40px}
+.app .ls-head .ls-id .ls-profile{flex:none;min-width:0;line-height:20px}
+.ls-bean{font-size:13px;font-weight:600;line-height:18px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0}
 .ls-bean[hidden]{display:none}
 .ls-bean .ro{font-weight:500;color:var(--ink-mute)}
 
@@ -3873,8 +3875,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
     <div class="lastshot-card glass">
       <div class="last-shot" id="lastShot">
         <div class="ls-head">
-          <div class="ls-profile" id="lsProfile"></div>
-          <div class="ls-bean" id="lsBean" hidden></div>
+          <div class="ls-id"><div class="ls-profile" id="lsProfile"></div><div class="ls-bean" id="lsBean" hidden></div></div>
           <button class="ls-flag" id="lsFlag" onclick="openShotLog()" hidden></button>
           <span class="ls-today" id="lsToday"></span>
           <span class="ls-acts">
@@ -20595,7 +20596,7 @@ function loadLastShot(){
   var s=items[0], an=s.annotations||{};
   // Show which profile produced this shot (group prefix dimmed if present).
   if(profEl){ var pr=(s.workflow&&s.workflow.profile)||{}; var stt=splitTitle(pr.title||''); 
-    profEl.innerHTML='<span class="ls-t">'+escapeHtml(t('lastShotT'))+'</span>'+(stt.name?(' \u00b7 '+escapeHtml(stt.name)):''); }
+    profEl.textContent=stt.name||t('lastShotT'); profEl.title=pr.title||''; }
   var today=new Date(); var cnt=items.filter(function(x){ var d=new Date(x.createdAt||x.timestamp); return d.getFullYear()===today.getFullYear()&&d.getMonth()===today.getMonth()&&d.getDate()===today.getDate(); }).length;
   // Use values that exist without a saved log: the recipe context (targetDoseWeight/
   // targetYield) is set before every shot. Fall back to DYE annotations when present

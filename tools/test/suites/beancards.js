@@ -14,9 +14,13 @@ function cardApi(shotsByBag) {
   fake.sent = sent;
   return fake;
 }
+// The skin also keeps the grinder's speeds in the workflow, on a timer of its
+// own; one of those landing during a case is not a card choosing anything.
+var SPEED_KEYS = ['grinderRpm', 'extras'];
 function cardPuts(sent) {
   return sent.filter(function (c) { return c.m === 'PUT' && c.p === '/api/v1/workflow'; })
-    .map(function (c) { return (c.b && c.b.context) || {}; });
+    .map(function (c) { return (c.b && c.b.context) || {}; })
+    .filter(function (x) { return Object.keys(x).some(function (k) { return SPEED_KEYS.indexOf(k) < 0; }); });
 }
 function ago(n) { return new Date(Date.now() - n * 86400000).toISOString().slice(0, 10); }
 function doses(n, g) { var a = []; for (var i = 0; i < n; i++) a.push({ workflow: { context: { targetDoseWeight: g } }, annotations: {} }); return a; }

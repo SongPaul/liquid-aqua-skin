@@ -458,7 +458,8 @@ test('the last shot reads as figures, not buttons', function (T) {
       T.ok(T.h(c) <= 56, 'cell ' + i + ' is two lines of text tall (' + T.h(c) + ')');
     });
     T.ok(parseFloat(T.css(cells[1], 'borderLeftWidth')) > 0, 'a rule between readings');
-    T.ok(T.el('#lsProfile').textContent.indexOf(t('lastShotT')) === 0, 'titled as the last shot');
+    var pn = T.el('#lsProfile').textContent;
+    T.ok(!!pn && pn.indexOf(t('lastShotT')) < 0, 'the profile alone, without the card title: ' + pn);
   });
 });
 

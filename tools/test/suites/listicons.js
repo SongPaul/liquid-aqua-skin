@@ -63,22 +63,26 @@ test('the last shot card says which bean it was', function (T) {
   return withLastShot({ coffeeName: 'Esmeralda Geisha', coffeeRoaster: 'Momos', targetDoseWeight: 18, targetYield: 36 }, function () {
     var b = T.el('#lsBean');
     T.ok(!!b && !b.hidden && b.offsetParent !== null, 'a bean line');
+    T.eq(T.el('#lsProfile').textContent.indexOf(t('lastShotT')), -1, 'no card title');
     T.ok(b.textContent.indexOf('Esmeralda Geisha') >= 0, 'the coffee: ' + b.textContent);
     T.ok(b.textContent.indexOf('Momos') > b.textContent.indexOf('Esmeralda Geisha'), 'then the roaster');
     T.ok(b.title.indexOf('Esmeralda Geisha') >= 0 && b.title.indexOf('Momos') >= 0, 'whole in the tooltip');
   });
 });
 
-test('a long bean shares the title line, so the card does not grow', function (T) {
+test('the profile and the bean are two lines, and the card does not grow', function (T) {
   var plain;
   return withLastShot({ targetDoseWeight: 18, targetYield: 36 }, function () {
     plain = T.box(T.el('.lastshot-card')).height;
+    T.eq(T.el('#lsProfile').textContent, 'Classic Italian', 'the profile, without "last shot"');
   }).then(function () {
     return withLastShot({ coffeeName: 'Panama Hacienda La Esmeralda Geisha Washed Lot 7 Mario San Jose', coffeeRoaster: 'A Very Long Roastery Name Coffee Lab' }, function () {
-      var b = T.el('#lsBean'), card = T.box(T.el('.lastshot-card')), prof = T.box(T.el('#lsProfile'));
-      T.ok(T.box(b).top < prof.bottom && T.box(b).bottom > prof.top, 'on the title line');
-      T.ok(T.box(T.el('.ls-head .ls-acts')).top < prof.bottom, 'the links stay on it too');
-      T.ok(T.box(b).right <= card.right + 1, 'inside the card');
+      var b = T.box(T.el('#lsBean')), prof = T.box(T.el('#lsProfile')), card = T.box(T.el('.lastshot-card'));
+      T.ok(b.top >= prof.bottom - 1, 'the bean under the profile');
+      T.near(b.left, prof.left, 1, 'lined up with it');
+      T.atMost(Math.round(b.height), 20, 'one line');
+      T.ok(T.box(T.el('.ls-head .ls-acts')).top < prof.bottom, 'the links stay on the profile line');
+      T.ok(b.right <= card.right + 1, 'inside the card');
       T.near(card.height, plain, 1, 'the card is as tall as without a bean');
       T.ok(prof.width >= 100, 'the profile keeps room: ' + Math.round(prof.width));
     });

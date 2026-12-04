@@ -48,15 +48,21 @@ test('only a loaded plugin with a sensor driver counts as a thermometer', functi
   T.eq(ids.join(','), PLUGIN, 'the one thermometer plugin');
 });
 
+// The gateway under test may have the doser plugin on, which adds a cell of
+// its own; this case is about the thermometer alone.
 test('with no thermometer plugin the sheet keeps four cells and the card hides it', function (T) {
-  setThermoPlugins([]);
-  openConnModal();
-  _thermoPlugins = [];
-  renderConnModal();
-  syncMilkTemp();
-  T.eq(T.all('#connList .cn-cell').length, 4, 'four cells');
-  T.eq(T.el('#milkTempBlock').style.display, 'none', 'no milk temperature');
-  T.eq(T.el('#milkStopBlock').style.display, 'none', 'no milk target');
+  var doser = _doserOn;
+  try {
+    setDoserOn(false);
+    setThermoPlugins([]);
+    openConnModal();
+    _thermoPlugins = [];
+    renderConnModal();
+    syncMilkTemp();
+    T.eq(T.all('#connList .cn-cell').length, 4, 'four cells');
+    T.eq(T.el('#milkTempBlock').style.display, 'none', 'no milk temperature');
+    T.eq(T.el('#milkStopBlock').style.display, 'none', 'no milk target');
+  } finally { setDoserOn(doser); }
 });
 
 test('a thermometer plugin adds a fifth cell holding the thermometer', function (T) {
