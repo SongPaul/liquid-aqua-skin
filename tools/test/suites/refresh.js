@@ -389,7 +389,7 @@ test('a Korean screen has no English left in the shared places', function (T) {
     var acts = T.all('#dyeOverlay .modal-actions .m-btn').map(function (b) { return b.textContent; });
     T.eq(acts.join('|'), I18N.ko.skip + '|' + I18N.ko.saveLog, 'the DYE buttons');
     T.eq(T.el('#lockScreen .lock-hint').textContent, I18N.ko.tapWake, 'the sleep screen');
-    T.eq(T.el('.bean-edit').textContent, I18N.ko.beanChange, 'the bean card button');
+    T.eq(T.el('.bean-edit').getAttribute('aria-label'), I18N.ko.beanChange, 'the bean card button');
     T.eq(T.el('#slDetail .ep-placeholder').textContent, I18N.ko.slSelectShot, 'the shot log before a pick');
   });
 });

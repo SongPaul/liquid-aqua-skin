@@ -526,7 +526,7 @@ test('the bean card shows its rest the way the bean page does', function (T) {
     T.eq(r.textContent, 'D+12 · ' + t('rest_ready'), 'days and state');
     T.ok(r.classList.contains('ready'), 'coloured for it');
     T.ok(T.el('#beanPick').offsetParent === null, 'no pick button with a bean');
-    T.eq(T.el('.bean-edit').textContent, t('beanChange'), 'the button changes the bean');
+    T.eq(T.el('.bean-edit').getAttribute('aria-label'), t('beanChange'), 'the button changes the bean');
     T.ok(T.el('#beanSub').textContent.indexOf(t('daysOffRoast').split('{n}')[0]) < 0 ||
       t('daysOffRoast').split('{n}')[0] === '', 'the old days line is gone');
   });

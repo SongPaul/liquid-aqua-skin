@@ -511,3 +511,42 @@ test('the header button carries the thermometer and the doser when they are in u
   setThermoPlugins([]); setPluginDevices([]); state.devices = [];
   updateConnUI('on');
 });
+
+// XDOSING hides the bean row and its change button, and each module only
+// picks from beans that already exist, so the tab row carries the way to the
+// bean list.
+test('XDOSING has a way to the bean list', function (T) {
+  dzFleet(2);
+  pickDzTab('x');
+  var b = T.el('#dzTabs #dzBeansBtn');
+  T.ok(!!b && b.offsetParent !== null, 'a beans button in the tab row');
+  T.eq(b.getAttribute('aria-label'), t('dzBeans'), 'named for touch and screen readers');
+  T.eq(b.title, t('dzBeans'), 'and on hover');
+  T.ok(T.box(b).width >= 35.5 && T.box(b).height >= 35.5, 'a full touch target: ' + Math.round(T.box(b).width * 10) / 10 + 'x' + Math.round(T.box(b).height * 10) / 10);
+  var was = openBeanModal, opened = 0;
+  openBeanModal = function () { opened++; };
+  try { b.click(); } finally { openBeanModal = was; }
+  T.eq(opened, 1, 'it opens the bean list');
+  pickDzTab('');
+  T.ok(!T.el('#dzTabs #dzBeansBtn'), 'the bean tab keeps its own change button instead');
+});
+
+test('the beans button, the tabs and dispense all share one row at the widest total', function (T) {
+  var lang = prefs.lang;
+  try {
+    ['ko', 'en'].forEach(function (lg) {
+      setLang(lg);
+      dzFleet(4);
+      [1, 2, 3, 4].forEach(function (i) { setDoserGrams(dzId(i), 25.5); });
+      pickDzTab('x');
+      var seg = T.box(T.el('#dzTabs .ep-pump-toggle')), bb = T.el('#dzBeansBtn'), all = T.el('#doserAllBtn');
+      var mid = function (x) { return x.top + x.height / 2; };
+      T.near(mid(T.box(bb)), mid(seg), 2, lg + ': beans beside the tabs');
+      T.near(mid(T.box(all)), mid(seg), 2, lg + ': dispense all on the same row');
+      T.ok(T.box(bb).left >= seg.right - 1 && T.box(all).left >= T.box(bb).right - 1, lg + ': in order, not overlapping');
+      T.ok(!T.clipped(all), lg + ': dispense all is not cut');
+      T.ok(T.box(all).right <= T.box(T.el('#beanInfo')).right + 1, lg + ': inside the card');
+      pickDzTab('');
+    });
+  } finally { setLang(lang); }
+});

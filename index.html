@@ -829,6 +829,7 @@ body.no-fx .rc-alert{animation:none}
 .dz-pick.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .dz-m .dz-st{display:inline}
 .dz-tabs{align-items:center}
+.dz-tabs .dz-beans{width:36px;height:36px;min-width:36px;min-height:36px}
 .dz-tabs .dz-all{margin-left:auto;flex:none;min-height:36px;height:36px;padding:0 14px;font-size:15px}
 .dz-m{font-size:11px;font-weight:600;color:var(--ink-mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
 .dz-bean{max-width:100%;min-height:28px;margin:3px 0 2px;padding:2px 8px;border-radius:8px;border:1px solid var(--ctl-edge);
@@ -3484,6 +3485,13 @@ body.night .bean-rest.resting,body.night .bean-rest.fading{color:#fcd34d}
    change button sits on the tab row, where dispense all is on the other tab. */
 .bean-info.dz-on .bean-facts{display:none}
 .bean-info.dz-on .bean-edit{position:absolute;top:calc(var(--bi-pt) + 2px);right:14px;height:36px;min-height:36px}
+.app .list-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:var(--r-ctl);border:1px solid var(--la-line-2);background:var(--la-surface);color:var(--la-accent-ink);cursor:pointer;-webkit-appearance:none}
+.app .bean-info.dz-on .list-btn,.app .dz-tabs .list-btn{width:36px;height:36px;min-width:36px;min-height:36px}
+.list-btn .ico-list{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.list-btn:active{transform:scale(.92)}
+.ls-bean{flex:0 1 auto;min-width:0;max-width:45%;font-size:14px;font-weight:600;color:var(--la-accent-ink);background:var(--la-accent-soft);border-radius:999px;padding:0 10px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0}
+.ls-bean[hidden]{display:none}
+.ls-bean .ro{font-weight:500;color:var(--ink-mute)}
 
 /* Last shot */
 .app .lastshot-card{padding:10px 14px 12px}
@@ -3491,8 +3499,10 @@ body.night .bean-rest.resting,body.night .bean-rest.fading{color:#fcd34d}
    one line. The title gives way first, down to a few words, so the card does
    not grow a line under a long profile name; past that the links take a
    second line rather than leave the card. */
-.app .ls-head{margin-bottom:6px;font-size:15px;flex-wrap:wrap;row-gap:0}
+.app .ls-head{margin-bottom:6px;font-size:15px;flex-wrap:nowrap;row-gap:0}
 .app .ls-head .ls-profile{flex:1 1 0;min-width:7em}
+.app .ls-acts{gap:6px}
+.ls-graph.on{background:var(--la-accent-soft)}
 /* One line holds the name, a note and the links. The note is one short word
    from the shot reading ("온도 이탈", "채널링"), and a word cut in half says
    nothing, so it stays whole; the name gives way with an ellipsis -- it
@@ -3506,7 +3516,7 @@ body.night .bean-rest.resting,body.night .bean-rest.fading{color:#fcd34d}
 .ls-profile .ls-t{color:var(--ink)}
 .app .ls-today{font-size:15px;font-weight:500}
 .ls-acts .cur-browse{min-height:40px;padding:0 6px}
-#lsGraphIco{display:none}
+#lsGraphIco{font-size:20px;line-height:1}
 .ls-stat .vr{display:flex;align-items:baseline;justify-content:center;gap:2px}
 .app .ls-stat .v{font-size:24px;font-weight:600;color:var(--ink);line-height:1.15}
 .ls-stat .u{font-size:15px;font-weight:500;color:var(--ink-mute)}
@@ -3679,7 +3689,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
       <div class="cc-head">
         <div class="cc-tags" id="ccTags"></div>
         <div class="cc-actions"><button class="cur-fav" id="ccFav" onclick="toggleCurrentFav()">☆</button>
-        <button class="cur-browse" onclick="openEditPage()"><span data-i18n="profileList">Profiles</span> ▤</button></div></div>
+        <button class="cur-browse list-btn" onclick="openEditPage()" title="Profiles" aria-label="Profiles" data-i18n-title="profileList" data-i18n-aria="profileList"><svg class="ico-list" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8M3 4.5h.01M3 9h.01M3 13.5h.01"/></svg></button></div></div>
 
       <div class="carousel">
         <button class="car-nav prev" onclick="carouselMove(-1)">‹</button>
@@ -3852,7 +3862,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
       <div class="dz-tabs" id="dzTabs" hidden></div>
       <div class="bean-row">
         <div class="bean-txt"><div class="bean-name" id="beanName">No bean selected</div><div class="bean-sub" id="beanSub"></div></div>
-        <button class="bean-edit" onclick="openBeanModal()" data-i18n="beanChange">Change bean</button>
+        <button class="bean-edit list-btn" onclick="openBeanModal()" title="Change bean" aria-label="Change bean" data-i18n-title="beanChange" data-i18n-aria="beanChange"><svg class="ico-list" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8M3 4.5h.01M3 9h.01M3 13.5h.01"/></svg></button>
         <button class="m-btn primary bean-pick" id="beanPick" onclick="openBeanModal()" data-i18n="beanPick" hidden>Pick a bean</button>
       </div>
       <div class="bean-none" id="beanNone" hidden><div class="bean-desc" data-i18n="noBeanDesc"></div></div>
@@ -3864,11 +3874,12 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
       <div class="last-shot" id="lastShot">
         <div class="ls-head">
           <div class="ls-profile" id="lsProfile"></div>
+          <div class="ls-bean" id="lsBean" hidden></div>
           <button class="ls-flag" id="lsFlag" onclick="openShotLog()" hidden></button>
           <span class="ls-today" id="lsToday"></span>
           <span class="ls-acts">
-            <button class="cur-browse" onclick="viewLastShotGraph()"><span id="lsGraphLbl">View Graph</span> <span id="lsGraphIco">↗</span></button>
-            <button class="cur-browse" onclick="openShotLog()"><span data-i18n="shotLog">Shot Log</span></button>
+            <button class="cur-browse list-btn ls-graph" id="lsGraphBtn" onclick="viewLastShotGraph()" title="View Graph" aria-label="View Graph"><span id="lsGraphIco" aria-hidden="true">↗</span></button>
+            <button class="cur-browse list-btn" onclick="openShotLog()" title="Shot Log" aria-label="Shot Log" data-i18n-title="shotLog" data-i18n-aria="shotLog"><svg class="ico-list" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8M3 4.5h.01M3 9h.01M3 13.5h.01"/></svg></button>
           </span></div>
         <div class="ls-stats" id="lsStats"><div class="ls-empty" data-i18n="noShots">No shots recorded yet</div></div>
       </div>
@@ -4859,7 +4870,7 @@ var I18N={
     connFind:'Scan again', connStUp:'connected', connStWorking:'working', connStConnecting:'Connecting', connRetrying:'Searching again\u2026',
     connStSeen:'found', connStAway:'remembered, out of range',
     connViaPlugin:'plugin', connOwned:'Held by the machine',
-    thermo:'Thermometer', doser:'Bean doser', dzTitle:'Dispense beans', dzBeanTab:'Bean', dzAllAsk:'Dispense {g} g from every module?', dzXTab:'XDOSING', dzPick:'Use', dzInUse:'In use', dzSlot:'Doser {n}', dzNoBean:'No bean', dzGo:'Dispense', dzDispense:'Dispense', dzAll:'Dispense all · {g} g', dzNone:'No dosing module connected', dzBusy:'Dispensing…', dzOk:'{g} g dispensed', dzFailed:'Failed — {e}', dzUncertain:'May have dispensed — check the cup', dzUncertainAsk:'{n} may already have dispensed. Dispense again?', dzMax:'Up to {n} modules can be connected at once', tDzOk:'{n}: {g} g dispensed', tDzFailed:'{n}: dispensing failed', tDzUncertain:'{n} may have dispensed — check the cup before trying again', tDzBean:'The shot will be saved with {b}', milkTempNow:'Milk now', milkStop:'Milk target', milkStopOff:'off', cellTemp:'Temp', milkStopCell:'Stop at',
+    thermo:'Thermometer', doser:'Bean doser', dzTitle:'Dispense beans', dzBeanTab:'Bean', dzBeans:'Beans', dzAllAsk:'Dispense {g} g from every module?', dzXTab:'XDOSING', dzPick:'Use', dzInUse:'In use', dzSlot:'Doser {n}', dzNoBean:'No bean', dzGo:'Dispense', dzDispense:'Dispense', dzAll:'Dispense all · {g} g', dzNone:'No dosing module connected', dzBusy:'Dispensing…', dzOk:'{g} g dispensed', dzFailed:'Failed — {e}', dzUncertain:'May have dispensed — check the cup', dzUncertainAsk:'{n} may already have dispensed. Dispense again?', dzMax:'Up to {n} modules can be connected at once', tDzOk:'{n}: {g} g dispensed', tDzFailed:'{n}: dispensing failed', tDzUncertain:'{n} may have dispensed — check the cup before trying again', tDzBean:'The shot will be saved with {b}', milkTempNow:'Milk now', milkStop:'Milk target', milkStopOff:'off', cellTemp:'Temp', milkStopCell:'Stop at',
     thermoNone:'no thermometer', tMilkReached:'Milk reached {v}° — steam stopped',
     connJoin:'Connect', connDrop:'Disconnect', connForget:'Forget',
     cnRecord:'list: {g}', cnUse:'Use', cnNotUsed:'not in use, {g} is', cnNoGrinder:'no grinder',
@@ -5369,7 +5380,7 @@ var I18N={
     connFind:'다시 찾기', connStUp:'연결됨', connStWorking:'처리 중', connStConnecting:'연결 중', connRetrying:'다시 찾는 중\u2026',
     connStSeen:'찾음', connStAway:'기억됨, 범위 밖',
     connViaPlugin:'플러그인', connOwned:'머신이 가진 기기',
-    thermo:'온도계', doser:'원두 계량기', dzTitle:'원두 배출', dzBeanTab:'원두', dzAllAsk:'모든 모듈에서 총 {g} g을 배출할까요?', dzXTab:'XDOSING', dzPick:'선택', dzInUse:'사용 중', dzSlot:'도징 {n}', dzNoBean:'원두 없음', dzGo:'원두 배출', dzDispense:'배출', dzAll:'모두 배출 · {g} g', dzNone:'연결된 계량 모듈이 없습니다', dzBusy:'배출 중…', dzOk:'{g} g 배출함', dzFailed:'실패 — {e}', dzUncertain:'배출됐을 수 있음 — 컵을 확인하세요', dzUncertainAsk:'{n}이(가) 이미 배출했을 수 있습니다. 다시 배출할까요?', dzMax:'모듈은 한 번에 {n}개까지 연결됩니다', tDzOk:'{n}: {g} g 배출', tDzFailed:'{n}: 배출 실패', tDzUncertain:'{n}: 배출됐을 수 있습니다 — 다시 하기 전에 컵을 확인하세요', tDzBean:'샷은 {b}(으)로 저장됩니다', milkTempNow:'우유 온도', milkStop:'우유 목표', milkStopOff:'끔', cellTemp:'온도', milkStopCell:'정지',
+    thermo:'온도계', doser:'원두 계량기', dzTitle:'원두 배출', dzBeanTab:'원두', dzBeans:'원두 목록', dzAllAsk:'모든 모듈에서 총 {g} g을 배출할까요?', dzXTab:'XDOSING', dzPick:'선택', dzInUse:'사용 중', dzSlot:'도징 {n}', dzNoBean:'원두 없음', dzGo:'원두 배출', dzDispense:'배출', dzAll:'모두 배출 · {g} g', dzNone:'연결된 계량 모듈이 없습니다', dzBusy:'배출 중…', dzOk:'{g} g 배출함', dzFailed:'실패 — {e}', dzUncertain:'배출됐을 수 있음 — 컵을 확인하세요', dzUncertainAsk:'{n}이(가) 이미 배출했을 수 있습니다. 다시 배출할까요?', dzMax:'모듈은 한 번에 {n}개까지 연결됩니다', tDzOk:'{n}: {g} g 배출', tDzFailed:'{n}: 배출 실패', tDzUncertain:'{n}: 배출됐을 수 있습니다 — 다시 하기 전에 컵을 확인하세요', tDzBean:'샷은 {b}(으)로 저장됩니다', milkTempNow:'우유 온도', milkStop:'우유 목표', milkStopOff:'끔', cellTemp:'온도', milkStopCell:'정지',
     thermoNone:'온도계 없음', tMilkReached:'우유 {v}° 도달 — 스팀을 멈췄습니다',
     connJoin:'연결', connDrop:'해제', connForget:'잊기',
     cnRecord:'목록: {g}', cnUse:'사용', cnNotUsed:'사용 안 함 · 지금 {g} 사용 중', cnNoGrinder:'그라인더 없음',
@@ -8633,6 +8644,7 @@ function renderDoser(){
 // With a module connected the bean card has two tabs: the bean, and XDOSING,
 // which holds every connected module and the dispense of all of them.
 var _dzTab='';
+var LIST_ICO='<svg class="ico-list" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8M3 4.5h.01M3 9h.01M3 13.5h.01"/></svg>';
 function doserOpen(){ return _dzTab==='x'&&doserUp().length>0; }
 function openDoser(){
   var c=document.getElementById('connOverlay');
@@ -8656,7 +8668,8 @@ function renderDzTabs(){
       +escapeHtml(t('dzBeanTab'))+'</button>'
     +'<button class="dz-tab dz-xtab'+(open?' on':'')+(k?' '+k:'')+'" onclick="pickDzTab(\'x\')">'
       +escapeHtml(t('dzXTab'))+' <b class="dz-num">'+n+'</b></button></div>'
-    +(open?'<button class="m-btn primary dz-all" id="doserAllBtn" onclick="doserDispenseAll()"></button>':''):'';
+    +(open?'<button type="button" class="list-btn dz-beans" id="dzBeansBtn" onclick="openBeanModal()" title="'+escapeAttr(t('dzBeans'))+'" aria-label="'+escapeAttr(t('dzBeans'))+'">'+LIST_ICO+'</button>'
+      +'<button class="m-btn primary dz-all" id="doserAllBtn" onclick="doserDispenseAll()"></button>':''):'';
   info.classList.toggle('dz-on',on);
   info.classList.toggle('dz-mod',open);
   panel.hidden=!open;
@@ -20558,6 +20571,15 @@ function loadLastShotSecs(id){
   },function(){ delete _lsSecs[id]; }).then(function(){
     var el=document.getElementById('lsTime');
     if(el&&lastShotSummary&&lastShotSummary.id===id) el.textContent=lastShotSecsText(id); }); }
+// The bean the shot was pulled with, as the recipe recorded it.
+function syncLastShotBean(s){
+  var el=document.getElementById('lsBean'); if(!el) return;
+  var c=(s&&s.workflow&&s.workflow.context)||{};
+  var name=String(c.coffeeName||'').trim(), ro=String(c.coffeeRoaster||'').trim();
+  el.hidden=!name;
+  if(!name){ el.textContent=''; el.removeAttribute('title'); return; }
+  el.innerHTML=escapeHtml(name)+(ro?' <span class="ro">· '+escapeHtml(ro)+'</span>':'');
+  el.title=name+(ro?' · '+ro:''); }
 // Populate the "Last Shot" mini panel + today's count from the shot history.
 function loadLastShot(){
   if(loadBusy('lastshot')) return;
@@ -20568,6 +20590,7 @@ function loadLastShot(){
   recentShots=items; syncProfileStop();
   syncShotRead();
   var todayEl=document.getElementById('lsToday');
+  syncLastShotBean(items.length?items[0]:null);
   if(!items.length){ box.innerHTML='<div class="ls-empty">'+t('noShots')+'</div>'; if(profEl) profEl.innerHTML='<span class="ls-t">'+escapeHtml(t('lastShotT'))+'</span>'; if(todayEl) todayEl.textContent=''; return; }
   var s=items[0], an=s.annotations||{};
   // Show which profile produced this shot (group prefix dimmed if present).
@@ -21021,8 +21044,8 @@ var chartReviewing=false, chartReviewLabel=null, reviewProfile=null;
 // The card's button is the way in and the way back out, so it has to read
 // as whichever the next press will do.
 function syncReviewControls(){
-  var lbl=document.getElementById('lsGraphLbl'), ico=document.getElementById('lsGraphIco');
-  if(lbl) lbl.textContent=t(chartReviewing?'backToLive':'viewGraph');
+  var btn=document.getElementById('lsGraphBtn'), ico=document.getElementById('lsGraphIco');
+  if(btn){ var nm=t(chartReviewing?'backToLive':'viewGraph'); btn.title=nm; btn.setAttribute('aria-label',nm); btn.classList.toggle('on',chartReviewing); }
   if(ico) ico.textContent=chartReviewing?'\u21a9':'\u2197'; }
 // Two things made the live trace stutter. Without a guide the axis was
 // whatever had been recorded, so at the start of a shot every sample doubled

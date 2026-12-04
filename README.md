@@ -127,7 +127,7 @@ The **Extraction** graph draws pressure, flow, weight and weight flow, with the 
 
 - While steam, flush or hot water runs, both graphs switch to that action.
 - **Extraction guideline** (Settings › General › Display) draws what the shot should look like under the live trace. The guideline is either the loaded profile, or a past shot you chose in the shot log.
-- **View Graph** on the last-shot card puts the last shot's recording on the graph. **Back to live** returns it.
+- **↗** (View Graph) on the last-shot card puts the last shot's recording on the graph; it turns into **↩** (Back to live), which returns it.
 - **Tap the graph** to open the [monitor](#monitor).
 
 ### Profiles
@@ -136,7 +136,7 @@ The carousel shows your profiles as covers. Each cover draws the profile's curve
 
 - The tabs above it are **Favourites**, **No tag**, and the tags you have chosen to show on the main screen.
 - **Tap the centred cover** to load it. Swipe or use the arrows to move. Only the centred cover carries its name.
-- **☆** adds the profile to your favourites or removes it. **Profiles** opens the [profile list](#profiles).
+- **☆** adds the profile to your favourites or removes it. The list icon (**≡**, Profiles) opens the [profile list](#profiles). Every control that only takes you to a list is that icon, named in its tooltip, so the cards keep their width for what they show.
 - While a shot runs, the profile is locked.
 - With **Camera** turned on in Settings, a camera picture takes the place of the album. Scan the code it shows with a phone to send that phone's camera, or an IP-camera app's stream.
 
@@ -166,7 +166,7 @@ The bean card shows the coffee in use with the same rest badge as the bean page 
 
 The right column is as tall as the screen, so the take bar, the grinder card and the XDOSING tabs are paid for by the bean card. It gives up whole lines, never half of one: the facts go a row at a time, the second row first, so no more than a row's worth of room is left empty, and the name and the line with the rest badge and origin stay. With XDOSING the bean tab is the name and that line alone, with **Change bean** on the tab row.
 
-The last-shot card shows that shot's profile, dose, yield, ratio and time, each with its unit beside it. **Shot Log** opens the [shot log](#shot-log). When the [shot feedback](#shot-feedback) finds a yield or time that is off, that number turns amber with a small arrow (short or long). Channelling, a grind that reads coarse or fine, and a temperature that was off are named in a small tag beside the profile; tapping it opens the shot log.
+The last-shot card shows that shot's profile and, beside it on the same line, the bean it was pulled with (coffee · roaster, cut short when long, whole in the tooltip); then dose, yield, ratio and time, each with its unit beside it. The list icon (Shot Log) opens the [shot log](#shot-log). When the [shot feedback](#shot-feedback) finds a yield or time that is off, that number turns amber with a small arrow (short or long). Channelling, a grind that reads coarse or fine, and a temperature that was off are named in a small tag beside the profile; tapping it opens the shot log.
 
 ---
 
@@ -240,7 +240,7 @@ With a dosing scale, the steam card also weighs the milk, the way the shot card 
 
 With the RedxKey bean doser plugin (`redxkey.reaplugin`) turned on, the device sheet gains a **Bean doser** cell. Up to four modules can be connected at once, which is the gateway's limit for one plugin. With a module connected, the bean card has two tabs: **Bean** and **XDOSING**, which shows how many modules are connected.
 
-- XDOSING lists every connected module on one line: its number, its bean, its grams, **Dispense** and **Use**. **Dispense all · N g** sits beside the tabs, which stay in place while the list scrolls under them when the modules do not all fit.
+- XDOSING lists every connected module on one line: its number, its bean, its grams, **Dispense** and **Use**. The list icon beside the tabs opens the bean list, since the bean row and its change button step aside here. **Dispense all · N g** sits beside the tabs, which stay in place while the list scrolls under them when the modules do not all fit.
 - Each module can be given a bean from the bean list. The bean and grams are kept on this tablet under the module's name.
 - Grams run from 0 to 25.5 g in 0.1 g steps. A single module with nothing kept starts at the recipe dose.
 - A module that pours makes its bean the recipe's bean, so the next shot is saved with it. **Dispense all** takes the bean of the module that poured the most. **Use** does the same without pouring.
@@ -270,7 +270,7 @@ One action at full screen: the graphs worth watching and the numbers worth readi
 
 ![Profiles](docs/profiles.png)
 
-**Profiles** on the main screen opens the list. Every profile is a card with its curve, peak, temperature and expected time.
+The list icon on the profile card opens the list. Every profile is a card with its curve, peak, temperature and expected time.
 
 - **Search** by name or notes. Filter by **Espresso / Brew · tea / Clean · manual / All**, **Hidden**, or the **Bin**.
 - Profiles are grouped into **Favourites** and **Recently used**, followed by the rest.
@@ -311,7 +311,7 @@ The head is one line: the title, the kind and the weight to stop at. **Details**
 
 ![Beans](docs/beans.png)
 
-Open it from **Change bean** on the bean card, or by holding the grinder name in the recipe. **Beans | Grinders** in the head switches between the two, and **+ Add bean** (or grinder) beside it starts a new one. Beans and grinders are cards: **tap to use one**, and hold or use the pencil to edit.
+Open it from the list icon (Change bean) on the bean card, or by holding the grinder name in the recipe. **Beans | Grinders** in the head switches between the two, and **+ Add bean** (or grinder) beside it starts a new one. Beans and grinders are cards: **tap to use one**, and hold or use the pencil to edit.
 
 - A bean's card shows its bag photo and a badge with its days off roast and how far past roast it is, such as **D+12 · Ready** (**Resting**, **Ready**, **Fading**, **Past peak**, or **Frozen**, in blue, with the days in the freezer left out).
 - Filter by **All / Ready / Frozen / Used up**, and order by **Suggested**, roast date or name. **Select** acts on several beans at once: put them away, bring them back, or delete.
