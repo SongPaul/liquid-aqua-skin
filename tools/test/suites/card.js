@@ -163,7 +163,7 @@ test('a grinder by hand: its name, then the grind, on one row', function (T) {
   var name = T.el('#grindHand');
   T.ok(shown(name), 'named');
   T.eq(name.textContent, 'Hand Mill', 'as it is spelled');
-  T.eq(name.getAttribute('onclick'), 'openGrinderPage()', 'a tap opens the grinders');
+  T.ok(!name.getAttribute('onclick') && name.tagName !== 'BUTTON', 'just a name: the list icon opens the grinders');
   T.ok(!shown(T.el('#grindModelBtn')), 'no linked head');
   T.ok(shown(cell('#grindVal')), 'the grind');
   T.near(Math.round(T.box(name).top + T.box(name).height / 2), Math.round(T.box(cell('#grindVal')).top + T.box(cell('#grindVal')).height / 2), 4,

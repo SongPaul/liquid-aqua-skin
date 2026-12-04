@@ -310,59 +310,50 @@ test('a page that says it is ready is not replaced by the fallback', function (T
   });
 });
 
-// Pressing the grinder's name on the card, through the real binding.
-function pressName(holdMs) {
-  bindGrindSrc();
-  var btn = T.el('#grindModelBtn');
-  btn.onmousedown();
-  return new Promise(function (r) { setTimeout(r, holdMs); }).then(function () {
-    btn.onmouseup();
-  });
-}
+// The grinder list is the list icon's alone; a linked grinder with a panel
+// of its own gets a settings icon beside it. The name is only a name.
 function putAway() {
   closePluginPanel();
   T.el('#beanPage').classList.remove('show');
 }
+function shownEl(e) { return !!e && !e.hidden && e.offsetParent !== null; }
 
-test('a tap on a connected MT80’s name opens its panel', function (T) {
+test('a connected MT80 has a settings icon that opens its panel', function (T) {
   asMt80Device();
   putAway();
-  return pressName(50).then(function () {
-    T.eq(T.el('#plgOverlay').classList.contains('show'), true, 'the panel is up');
-    T.eq(T.el('#beanPage').classList.contains('show'), false, 'not the grinder list');
-    putAway();
-  });
-});
-
-test('a hold on it opens the grinder list instead', function (T) {
-  asMt80Device();
+  var cfg = T.el('#grindCfgBtn');
+  T.ok(shownEl(cfg), 'a settings icon');
+  T.ok(!!cfg.querySelector('svg.ico-gear'), 'drawn as a gear');
+  T.eq(cfg.getAttribute('aria-label'), t('grSettings'), 'named');
+  T.ok(T.box(cfg).right <= T.box(T.el('#grindListBtn')).left + 1, 'before the list icon');
+  T.ok(T.box(T.el('#grindModelBtn')).right <= T.box(cfg).left + 1, 'the name stops before it');
+  cfg.click();
+  T.eq(T.el('#plgOverlay').classList.contains('show'), true, 'the panel is up');
+  T.eq(T.el('#beanPage').classList.contains('show'), false, 'not the grinder list');
   putAway();
-  return pressName(700).then(function () {
-    T.eq(T.el('#beanPage').classList.contains('show'), true, 'the list is up');
-    T.eq(bgTab, 'grinder', 'on the grinders');
-    T.eq(T.el('#plgOverlay').classList.contains('show'), false, 'and not the panel');
-    putAway();
-  });
 });
 
-test('a tap on a grinder with no panel goes to the grinder list', function (T) {
+test('a grinder with no panel has no settings icon', function (T) {
   asGrinder(XBLOOM, { state: 'idle', setting: '45', rpm: 110 });
+  T.ok(!shownEl(T.el('#grindCfgBtn')), 'none');
+  T.ok(shownEl(T.el('#grindListBtn')), 'the list icon still there');
+});
+
+test('the name opens nothing, tapped or held', function (T) {
+  asMt80Device();
   putAway();
-  return pressName(50).then(function () {
+  var name = T.el('#grindModelBtn');
+  ['mousedown', 'mouseup', 'click'].forEach(function (k) { name.dispatchEvent(new MouseEvent(k, { bubbles: true })); });
+  name.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+  return new Promise(function (r) { setTimeout(r, 700); }).then(function () {
+    name.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
     T.eq(T.el('#plgOverlay').classList.contains('show'), false, 'no panel');
-    T.eq(T.el('#beanPage').classList.contains('show'), true, 'the grinder list');
+    T.eq(T.el('#beanPage').classList.contains('show'), false, 'no list');
+    T.ok(name.title.indexOf(t('grSrcLiveHint')) === 0 || name.title.indexOf(t('grSrcWatchHint')) === 0, 'its tooltip says what it is: ' + name.title);
     putAway();
   });
 });
 
-test('the name says what a tap and a hold will do', function (T) {
-  asMt80Device();
-  T.eq(T.el('#grindModelBtn').title.indexOf(t('grPanelHint')) === 0, true,
-    'with a panel, the hint names both');
-  asGrinder(XBLOOM, { state: 'idle', setting: '45', rpm: 110 });
-  T.eq(T.el('#grindModelBtn').title.indexOf(t('grPanelHint')) === 0, false,
-    'without one, it does not promise a panel');
-});
 
 test('another grinder is never offered the MT80 panel', function (T) {
   [['xBloom', XBLOOM], ['E64', E64]].forEach(function (pair) {

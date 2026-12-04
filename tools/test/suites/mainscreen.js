@@ -765,3 +765,49 @@ test('every new word is there in Korean and in English', function (T) {
     T.ok(!!I18N.en[k], 'en ' + k);
   });
 });
+
+// The grinder card's way to the grinder list is the same list icon as the
+// other cards, placed where it costs no height: the free third cell for a
+// grinder used by hand, the end of the head line for a linked one.
+function gcListCheck(T, what, size) {
+  var b = T.el('#grindListBtn'), card = T.el('#grinderCard');
+  T.ok(rcShown(b), what + ': a list icon');
+  if (!rcShown(b)) return;
+  T.ok(!!b.querySelector('svg.ico-list'), what + ': the list icon');
+  T.eq(b.getAttribute('aria-label'), t('grinderList'), what + ': named');
+  T.eq(b.title, t('grinderList'), what + ': in the tooltip');
+  T.ok(T.box(b).width >= size - 0.5 && T.box(b).height >= size - 0.5, what + ': ' + size + 'px to touch');
+  var cb = T.box(card), bb = T.box(b);
+  T.ok(bb.right <= cb.right + 1 && bb.top >= cb.top - 1 && bb.bottom <= cb.bottom + 1, what + ': inside the card');
+  var h = cb.height;
+  b.style.display = 'none'; var without = T.box(card).height; b.style.display = '';
+  T.near(h, without, 1, what + ': the card is no taller for it');
+  var was = openGrinderPage, n = 0;
+  openGrinderPage = function () { n++; };
+  try { b.click(); } finally { openGrinderPage = was; }
+  T.eq(n, 1, what + ': opens the grinder list');
+}
+
+test('a grinder used by hand has the list icon in its free cell', function (T) {
+  rcCrowd({}, function () {
+    var was = { id: context.grinderId, m: context.grinderModel };
+    try {
+      context.grinderId = null; context.grinderModel = 'Niche Zero';
+      syncGrinder();
+      gcListCheck(T, 'by hand', 40);
+      var b = T.box(T.el('#grindListBtn')), g = T.box(T.el('#grindRow'));
+      T.near(b.top + b.height / 2, g.top + g.height / 2, 2, 'on the grind row');
+      T.ok(b.left >= g.right - 1, 'after the grind');
+    } finally { context.grinderId = was.id; context.grinderModel = was.m; syncGrinder(); }
+  });
+});
+
+test('a linked grinder has it at the end of its head line', function (T) {
+  rcCrowd({ grinder: true }, function () {
+    syncGrinder();
+    gcListCheck(T, 'linked', 32);
+    var b = T.box(T.el('#grindListBtn')), name = T.box(T.el('#grindModelBtn')), cells = T.box(T.el('#grindCells'));
+    T.ok(name.right <= b.left + 1, 'the name stops before it');
+    T.ok(b.bottom <= cells.top + 1, 'above the cells');
+  });
+});
