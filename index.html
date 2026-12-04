@@ -856,6 +856,8 @@ body.night .ls-flag{color:#fbbf24;background:rgba(245,158,11,.18)}
 .ag-modal{max-width:520px}
 .ag-more{margin-top:8px}
 .mcal-now{font-size:13px;color:var(--ink);margin:4px 0 10px}
+.mcal-afc{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--la-accent-soft);color:var(--ink);font-size:13px;line-height:1.4}
+.mcal-afc>span{flex:1;min-width:0}
 .mcal-next{color:var(--accent)}
 .mcal-new{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 6px}
 .mcal-new label{font-size:12px;font-weight:700;color:var(--ink-mute)}
@@ -2434,6 +2436,7 @@ body.night .ep-grid .gname{color:var(--ink)}
 .pl-box{position:relative;width:min(1100px,94vw);height:min(760px,90vh);border-radius:16px;overflow:hidden;background:var(--bg,#fff);box-shadow:0 18px 48px rgba(0,0,0,.35)}
 .pl-box.full{width:100vw;height:100vh;border-radius:0}
 .pl-box.fit{background:transparent;box-shadow:none;overflow:visible}
+.pl-box.pending{visibility:hidden}
 .pl-box.fit .pl-x{top:-14px;right:-14px;width:36px;height:36px;font-size:22px}
 .pl-box iframe{display:block;width:100%;height:100%;border:0}
 .pl-box.fit iframe{color-scheme:normal;background:transparent}
@@ -3349,6 +3352,11 @@ body.night .gr-obs{color:#fbbf24}
 #recipeNormal .rc-info{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:44px;
   border:0;background:none}
 #recipeNormal .rc-info.off{visibility:hidden}
+#recipeNormal .rc-info.ps-yield{display:none}
+#recipeNormal .rc-plug{grid-row:1;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#recipeNormal .rc-plug:disabled{cursor:default}
+#recipeNormal .rc-plug>.iv{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#recipeNormal .rc-plug.on>.iv{color:var(--accent)}
 #recipeNormal .rc-info>.iv,.app .recipe #recipeNormal .rc-info .dose-stop{position:static;display:block;max-width:100%;font-size:20px;
   font-weight:600;line-height:22px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto}
 #recipeNormal .rc-stop .dose-stop .lu{font-size:15px;font-weight:500;color:var(--ink-mute)}
@@ -3722,6 +3730,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
           </div>
           <div class="rc-info off" id="tempProf"><div class="dose-lbl" data-i18n="tempProfLbl">Profile</div><div class="iv" id="tempProfV"></div></div>
           <div class="rc-info rc-stop" id="stopCell" hidden><div class="dose-lbl" id="stopLbl"></div><div class="dose-stop" id="yieldStop" hidden></div></div>
+          <button type="button" class="rc-info rc-plug" id="plgTempCell" hidden onclick="psTapTile('temperature')"><span class="dose-lbl" id="plgTempLbl"></span><span class="iv" id="plgTempV"></span></button>
         </div>
         <div id="recipeLive" style="display:none"></div>
         </div>
@@ -4677,7 +4686,7 @@ var I18N={
     refillStoppedLbl:'Refill stopped', refillStoppedToast:'The refill kit could not fill the tank \u2014 check the water supply',
     needsWater:'Out of water', needsWaterToast:'Out of water \u2014 the machine has stopped until the tank is refilled',
     sawAuto:'Adjust the shot stop after each shot', sawLearned:'Shot stop moved {a}s \u2192 {b}s ({y}g for {w}g)',
-    flowCal:'Stop timing', flowCalDesc:'How many seconds before the target the shot or hot water is stopped. The scale reports a little late and drops keep falling after the pump stops, so stopping a moment early lands on the target. Raise it if you keep going over, lower it if you keep falling short. It does not change how the machine measures flow.', fcWeight:'Espresso (scale)', fcVolume:'Espresso without a scale (volume)', fcHotWater:'Hot water (scale)', stopHwW:'Stop hot water on the scale', stopHwWDesc:'Hot water stops when the cup on the scale reaches the set amount. The machine is asked for 250 ml and this skin stops the pour, as de1app does, so a machine that counts its water short cannot stop it early. Off, the machine is given the amount and stops on its own estimate. A pour started at the group head while this screen is not running can give up to 250 ml.', hwNoVol:'Leave the machine\u2019s water count out', hwNoVolDesc:'Off by default. On, the machine is given no volume, only a time limit, so a machine that counts more water than it gives cannot stop the pour before the cup reaches the amount. This skin stops the pour on the scale; if the skin or the scale drops out, water keeps coming until the time limit. The limit is the time the amount would take at half the set flow, plus 5 s (now {s} s). It applies only with the scale stop on and a scale connected.', hwLog:'Hot water log', hwLogDesc:'The last pours: what reached the cup, what the machine counted, and what stopped it. Copy sends the full record, with its trace, to the clipboard.', hwLogCopy:'Copy', hwLogClear:'Clear', hwLogCopied:'Hot water log copied', hwLogCup:'cup {c} g (at the stop {s} g)', hwLogMachine:'machine counted {m} ml, limit {v} ml \u00b7 {t} s', hwLogHead:'{d} \u00b7 target {g} ml', hwLogJumps:' \u00b7 {n} sudden weight changes set aside', hwLogNoScale:'no scale', hwrSkin:'Stopped by this skin on the scale', hwrButton:'Stopped with the button in this skin', hwrVolume:'The machine stopped on its own count of the water', hwrTime:'The machine stopped on its time limit ({s} s)', hwrGateway:'The gateway stopped it on the scale', hwrTank:'The water tank ran low', hwrOther:'Stopped elsewhere: the group head, another app or the machine', stopHwWNoScale:'Needs a connected scale. Without one the machine stops on its own estimate.', hwTab:'Hot water', hwFlow:'Flow', hwFlowDesc:'How fast the machine pours hot water. Slower takes longer; faster splashes more and overshoots a little more after the stop.', fcDefault:'Default {v}s', fcReset:'Default', fcSec:'s', mcalTitle:'Machine flow calibration', mcalDesc:'The DE1 has no flow meter: it estimates flow from what its pump is doing. This value multiplies that estimate. Set it when hot water, or a shot without a scale, gives less (or more) than was set. It is written to the machine and the gateway keeps it for this machine.', mcalNow:'Current value', mcalSave:'Save to the machine', mcalConfirm:'Change the machine flow calibration from {a} to {b}?', mcalSaved:'Machine flow calibration saved', mcalNew:'New value', flowStopTab:'Flow & stop', careTab:'Care & info', mcalRange:'The machine takes 0.13 to 2.0',
+    flowCal:'Stop timing', flowCalDesc:'How many seconds before the target the shot or hot water is stopped. The scale reports a little late and drops keep falling after the pump stops, so stopping a moment early lands on the target. Raise it if you keep going over, lower it if you keep falling short. It does not change how the machine measures flow.', fcWeight:'Espresso (scale)', fcVolume:'Espresso without a scale (volume)', fcHotWater:'Hot water (scale)', stopHwW:'Stop hot water on the scale', stopHwWDesc:'Hot water stops when the cup on the scale reaches the set amount. The machine is asked for 250 ml and this skin stops the pour, as de1app does, so a machine that counts its water short cannot stop it early. Off, the machine is given the amount and stops on its own estimate. A pour started at the group head while this screen is not running can give up to 250 ml.', hwNoVol:'Leave the machine\u2019s water count out', hwNoVolDesc:'Off by default. On, the machine is given no volume, only a time limit, so a machine that counts more water than it gives cannot stop the pour before the cup reaches the amount. This skin stops the pour on the scale; if the skin or the scale drops out, water keeps coming until the time limit. The limit is the time the amount would take at half the set flow, plus 5 s (now {s} s). It applies only with the scale stop on and a scale connected.', hwLog:'Hot water log', hwLogDesc:'The last pours: what reached the cup, what the machine counted, and what stopped it. Copy sends the full record, with its trace, to the clipboard.', hwLogCopy:'Copy', hwLogClear:'Clear', hwLogCopied:'Hot water log copied', hwLogCup:'cup {c} g (at the stop {s} g)', hwLogMachine:'machine counted {m} ml, limit {v} ml \u00b7 {t} s', hwLogHead:'{d} \u00b7 target {g} ml', hwLogJumps:' \u00b7 {n} sudden weight changes set aside', hwLogNoScale:'no scale', hwrSkin:'Stopped by this skin on the scale', hwrButton:'Stopped with the button in this skin', hwrVolume:'The machine stopped on its own count of the water', hwrTime:'The machine stopped on its time limit ({s} s)', hwrGateway:'The gateway stopped it on the scale', hwrTank:'The water tank ran low', hwrOther:'Stopped elsewhere: the group head, another app or the machine', stopHwWNoScale:'Needs a connected scale. Without one the machine stops on its own estimate.', hwTab:'Hot water', hwFlow:'Flow', hwFlowDesc:'How fast the machine pours hot water. Slower takes longer; faster splashes more and overshoots a little more after the stop.', fcDefault:'Default {v}s', fcReset:'Default', fcSec:'s', mcalTitle:'Machine flow calibration', mcalDesc:'The DE1 has no flow meter: it estimates flow from what its pump is doing. This value multiplies that estimate. Set it when hot water, or a shot without a scale, gives less (or more) than was set. It is written to the machine; the gateway does not keep a copy or put it back after a reconnect, so if it has changed after the machine was powered off, set it again.', mcalNow:'Current value', mcalSave:'Save to the machine', mcalConfirm:'Change the machine flow calibration from {a} to {b}?', mcalSaved:'Machine flow calibration saved', mcalNew:'New value', flowStopTab:'Flow & stop', careTab:'Care & info', mcalRange:'The machine takes 0.13 to 2.0',
     refillKit:'Refill kit', refillKitDesc:'A plumbed machine refills itself, so its tank shows full and the low-water warning stays off. The machine reports whether the kit is fitted; set it here only to overrule a wrong reading.', rkOn:'Force on', rkOff:'Force off', rkYes:'Yes', rkNo:'No', rkDetected:'Refill kit detected',
     machineInfo:'Machine Info', serial:'Serial', firmware:'Firmware', geminiDesc:'Used to auto-fill bean details from a photo of the bag. Stored on this device only.',
     installed:'Installed', available:'Available', updateFirmware:'Update firmware', fwUpToDate:'Firmware is up to date.', fwUnavailable:'Firmware info unavailable', fwConfirm:'Install firmware {v}? This takes several minutes, and the machine has to be switched off and on afterwards.', updating:'Updating…',
@@ -4978,7 +4987,7 @@ var I18N={
     wfWaterNote:'Poured at {t}\u00b0, as the hot-water options are set.',
     wfStage_espresso:'Espresso', wfStage_water:'Hot water', wfStage_steam:'Steam',
     wfSaved:'Done', wfRecent:'Recent', wfLoaded:'Loaded', wfAll:'All', wfHistEmpty:'None of these yet', wfStartWhere:'Everything above is already set on the machine. Start it from Extract in the top bar, or from the group head.',
-    rsTitle:'Shot feedback', afcTagOwn:'auto', afcTagHeld:'held', afcTagDry:'dry run', afcTagOff:'off', stopW:'Weight', stopV:'Volume', stopCommon:'Common values', plOpenPage:'Open plugin page', stopTitle:'Stop timing', stopOwnLbl:'Use this profile’s own values', stopHint:'Used while this profile is loaded; other profiles go back to the common values in Settings. Learning from shots moves these.', stopCommonNote:'The loaded profile uses its own: {a}', afcTitle:'Flow calibration (auto)', afcOpen:'Open plugin', afcOwn:'Set for this profile by Auto Flow Calibration.', afcOther:'Set from its last two weighed shots when this profile is loaded.', afcDry:'Dry run: worked out but not written to the machine.', afcOff:'Automatic flow calibration is off.', afcNone:'Nothing worked out for this profile yet.', afcWhyOther:'Left as it is: {r}', afcWhy_insufficient_history:'Left as it is: needs two weighed shots of this profile.', afcWhy_shots_disagree:'Left as it is: the last two shots disagree.', afcWhy_deadband:'Left as it is: already close enough.', afcWhy_external_override:'Left as it is: it was changed elsewhere.', afcWhy_no_scale_data:'Left as it is: the shots have no scale data.', afcWhy_profile_mismatch:'Left as it is: the shots were on another version of the profile.', afcWhy_machine_busy:'Left as it is: the machine was busy.', afcWhy_no_machine:'Left as it is: no machine connected.', afcWhy_non_de1_machine:'Left as it is: not a DE1.', afcWhy_insufficient_stable_region:'Left as it is: the shots had no steady stretch to measure.', ysVolume:'Profile stops at {a} ml', ysStep:'Profile stops at {a} g', ysTime:'Profile ends near {a} g', ysPast:'Last ended at {a} g', ysClock:'Profile ends at {n} s', rsTagChannel:'Channelling', rsTagCoarse:'Grind coarse', rsTagFine:'Grind fine', rsTagTemp:'Temperature off', rsVRanOut:'The profile ended before the target weight', rsMore:'Details', rsRanOut:'The profile\u2019s time ran out at {y}g ({p}% of {w}g)', rsRanOutFix:'Give the last step about {n}s more', rsRanOutWhy:'It was pouring about {f}g/s at the end, so {n}s more reaches the target.', rsRanOutTight:'Pressure sat at its limit, so less water came through than the profile asked. Change the grind first; lengthen the last step only if it still falls short.', rsRanOutYield:'Or, if it tasted good, set the yield to {y}g', rsRanOutYieldWhy:'That is what this profile pours in its time.', rsSetting:'Read the shot', rsSettingDesc:'When a shot ends, its pressure, flow and weight are checked right here, with no AI and no network. A yield or time that is off is marked on the last-shot card, and the full reading is in the shot log.',
+    rsTitle:'Shot feedback', afcTagManual:'manual', afcTagAuto:'auto', afcTagPaused:'paused', afcShort:'Flow cal', afcNoSerial:'Enter your DE1 serial number in the plugin settings first.', afcPaused:'Calibration is paused. Open the plugin and use Check again.', afcManualNote:'This profile uses its own manual value. It is written when the profile is loaded.', afcAutoNote:'Learned from this profile’s usable weighed shots. It is written when the profile is loaded.', afcAutoNone:'Auto has not learned a value for this profile yet. Pull a shot with the scale on.', mcalAfcOn:'Auto Flow Calibration sets this value for each profile when it is loaded. A change made here pauses it until you review it in the plugin.', afcTagOwn:'auto', afcTagHeld:'held', afcTagDry:'dry run', afcTagOff:'off', stopW:'Weight', stopV:'Volume', stopCommon:'Common values', plOpenPage:'Open plugin page', stopTitle:'Stop timing', stopOwnLbl:'Use this profile’s own values', stopHint:'Used while this profile is loaded; other profiles go back to the common values in Settings. Learning from shots moves these.', stopCommonNote:'The loaded profile uses its own: {a}', afcTitle:'Flow calibration (auto)', afcOpen:'Open plugin', afcOwn:'Set for this profile by Auto Flow Calibration.', afcOther:'Set from its last two weighed shots when this profile is loaded.', afcDry:'Dry run: worked out but not written to the machine.', afcOff:'Automatic flow calibration is off.', afcNone:'Nothing worked out for this profile yet.', afcWhyOther:'Left as it is: {r}', afcWhy_insufficient_history:'Left as it is: needs two weighed shots of this profile.', afcWhy_shots_disagree:'Left as it is: the last two shots disagree.', afcWhy_deadband:'Left as it is: already close enough.', afcWhy_external_override:'Left as it is: it was changed elsewhere.', afcWhy_no_scale_data:'Left as it is: the shots have no scale data.', afcWhy_profile_mismatch:'Left as it is: the shots were on another version of the profile.', afcWhy_machine_busy:'Left as it is: the machine was busy.', afcWhy_no_machine:'Left as it is: no machine connected.', afcWhy_non_de1_machine:'Left as it is: not a DE1.', afcWhy_insufficient_stable_region:'Left as it is: the shots had no steady stretch to measure.', ysVolume:'Profile stops at {a} ml', ysStep:'Profile stops at {a} g', ysTime:'Profile ends near {a} g', ysPast:'Last ended at {a} g', ysClock:'Profile ends at {n} s', rsTagChannel:'Channelling', rsTagCoarse:'Grind coarse', rsTagFine:'Grind fine', rsTagTemp:'Temperature off', rsVRanOut:'The profile ended before the target weight', rsMore:'Details', rsRanOut:'The profile\u2019s time ran out at {y}g ({p}% of {w}g)', rsRanOutFix:'Give the last step about {n}s more', rsRanOutWhy:'It was pouring about {f}g/s at the end, so {n}s more reaches the target.', rsRanOutTight:'Pressure sat at its limit, so less water came through than the profile asked. Change the grind first; lengthen the last step only if it still falls short.', rsRanOutYield:'Or, if it tasted good, set the yield to {y}g', rsRanOutYieldWhy:'That is what this profile pours in its time.', rsSetting:'Read the shot', rsSettingDesc:'When a shot ends, its pressure, flow and weight are checked right here, with no AI and no network. A yield or time that is off is marked on the last-shot card, and the full reading is in the shot log.',
     rsModeIcon:'On', rsModeOff:'Off',
    
     rsYield:'Yield {y}g (target {w}g)', rsYieldOnly:'Yield {y}g', rsStopOther:'The shot was stopped ({r}), so this weight says nothing about the grind', rsVShort:'It came up short of the target',
@@ -5187,7 +5196,7 @@ var I18N={
     refillStoppedLbl:'급수 멈춤', refillStoppedToast:'리필 키트가 탱크를 채우지 못했습니다 \u2014 급수를 확인하세요',
     needsWater:'물 부족', needsWaterToast:'물이 부족합니다 \u2014 물을 채울 때까지 머신이 멈춥니다',
     sawAuto:'샷마다 추출 정지 시간 자동 맞춤', sawLearned:'추출 정지 시간을 {a}초 \u2192 {b}초로 맞췄습니다 (목표 {w}g에 {y}g)',
-    flowCal:'정지 시간 보정', flowCalDesc:'목표에 닿기 몇 초 전에 멈출지 정합니다. 저울은 무게를 조금 늦게 알리고 펌프가 멈춘 뒤에도 방울이 떨어지므로, 이 시간만큼 미리 멈춰야 목표에 맞습니다. 목표를 자꾸 넘기면 올리고, 모자라면 내리세요. 머신의 유량 측정은 바꾸지 않습니다.', fcWeight:'에스프레소 (저울)', fcVolume:'에스프레소 (저울 없을 때 부피)', fcHotWater:'온수 (저울)', stopHwW:'온수 저울 정지', stopHwWDesc:'저울 위 컵이 설정한 양에 닿으면 온수를 멈춥니다. 머신에는 250 ml를 보내고 이 스킨이 멈추므로(de1app 방식), 물량을 적게 세는 머신이라도 먼저 멈추지 않습니다. 끄면 설정한 양을 머신에 보내고 머신이 자기 추정량으로 멈춥니다. 이 화면이 꺼진 채 그룹헤드에서 시작하면 최대 250 ml까지 나올 수 있습니다.', hwNoVol:'머신 물량 계산 쓰지 않기', hwNoVolDesc:'기본은 꺼짐입니다. 켜면 머신에 물량 한도 없이 시간 상한만 보내, 물량을 실제보다 많게 세는 머신이 컵이 목표에 닿기 전에 멈추지 않게 합니다. 온수는 이 스킨이 저울로 멈추고, 스킨이나 저울 연결이 끊기면 시간 상한까지 계속 나옵니다. 시간 상한은 설정 유량의 절반 속도로 목표를 채우는 시간에 5초를 더한 값입니다(지금 {s}초). 온수 저울 정지가 켜져 있고 저울이 연결돼 있을 때만 쓰입니다.', hwLog:'온수 기록', hwLogDesc:'최근 온수마다 컵에 담긴 양, 머신이 센 물량, 무엇이 멈췄는지를 보여 줍니다. 복사를 누르면 흐름 기록까지 전체가 클립보드에 담깁니다.', hwLogCopy:'복사', hwLogClear:'지우기', hwLogCopied:'온수 기록을 복사했습니다', hwLogCup:'컵 {c} g (멈춘 순간 {s} g)', hwLogMachine:'머신 계산 {m} ml, 한도 {v} ml \u00b7 {t}초', hwLogHead:'{d} \u00b7 목표 {g} ml', hwLogJumps:' \u00b7 갑작스러운 무게 변화 {n}회 제외', hwLogNoScale:'저울 없음', hwrSkin:'스킨이 저울로 멈춤', hwrButton:'스킨의 버튼으로 멈춤', hwrVolume:'머신이 자기 물량 계산으로 멈춤', hwrTime:'머신 시간 제한({s}초)으로 멈춤', hwrGateway:'게이트웨이가 저울로 멈춤', hwrTank:'물탱크 부족으로 멈춤', hwrOther:'다른 곳에서 멈춤: 그룹헤드 버튼, 다른 앱 또는 머신', stopHwWNoScale:'저울이 연결돼 있어야 합니다. 없으면 머신이 자기 추정량으로 멈춥니다.', hwTab:'온수', hwFlow:'유량', hwFlowDesc:'머신이 온수를 내리는 속도입니다. 느리면 오래 걸리고, 빠르면 튀거나 멈춘 뒤 조금 더 넘칩니다.', fcDefault:'기본 {v}초', fcReset:'기본값', fcSec:'초', mcalTitle:'머신 유량 보정', mcalDesc:'DE1에는 유량계가 없어 펌프 동작으로 유량을 추정합니다. 이 값은 그 추정에 곱하는 보정값입니다. 온수나 저울 없는 추출이 설정한 양보다 적게(또는 많이) 나올 때 맞춥니다. 머신에 저장되고 게이트웨이가 이 머신용으로 기억합니다.', mcalNow:'현재 값', mcalSave:'머신에 저장', mcalConfirm:'머신 유량 보정을 {a}에서 {b}로 바꿀까요?', mcalSaved:'머신 유량 보정을 저장했습니다', mcalNew:'새 값', flowStopTab:'유량·정지', careTab:'관리·정보', mcalRange:'0.13~2.0 사이로 넣으세요',
+    flowCal:'정지 시간 보정', flowCalDesc:'목표에 닿기 몇 초 전에 멈출지 정합니다. 저울은 무게를 조금 늦게 알리고 펌프가 멈춘 뒤에도 방울이 떨어지므로, 이 시간만큼 미리 멈춰야 목표에 맞습니다. 목표를 자꾸 넘기면 올리고, 모자라면 내리세요. 머신의 유량 측정은 바꾸지 않습니다.', fcWeight:'에스프레소 (저울)', fcVolume:'에스프레소 (저울 없을 때 부피)', fcHotWater:'온수 (저울)', stopHwW:'온수 저울 정지', stopHwWDesc:'저울 위 컵이 설정한 양에 닿으면 온수를 멈춥니다. 머신에는 250 ml를 보내고 이 스킨이 멈추므로(de1app 방식), 물량을 적게 세는 머신이라도 먼저 멈추지 않습니다. 끄면 설정한 양을 머신에 보내고 머신이 자기 추정량으로 멈춥니다. 이 화면이 꺼진 채 그룹헤드에서 시작하면 최대 250 ml까지 나올 수 있습니다.', hwNoVol:'머신 물량 계산 쓰지 않기', hwNoVolDesc:'기본은 꺼짐입니다. 켜면 머신에 물량 한도 없이 시간 상한만 보내, 물량을 실제보다 많게 세는 머신이 컵이 목표에 닿기 전에 멈추지 않게 합니다. 온수는 이 스킨이 저울로 멈추고, 스킨이나 저울 연결이 끊기면 시간 상한까지 계속 나옵니다. 시간 상한은 설정 유량의 절반 속도로 목표를 채우는 시간에 5초를 더한 값입니다(지금 {s}초). 온수 저울 정지가 켜져 있고 저울이 연결돼 있을 때만 쓰입니다.', hwLog:'온수 기록', hwLogDesc:'최근 온수마다 컵에 담긴 양, 머신이 센 물량, 무엇이 멈췄는지를 보여 줍니다. 복사를 누르면 흐름 기록까지 전체가 클립보드에 담깁니다.', hwLogCopy:'복사', hwLogClear:'지우기', hwLogCopied:'온수 기록을 복사했습니다', hwLogCup:'컵 {c} g (멈춘 순간 {s} g)', hwLogMachine:'머신 계산 {m} ml, 한도 {v} ml \u00b7 {t}초', hwLogHead:'{d} \u00b7 목표 {g} ml', hwLogJumps:' \u00b7 갑작스러운 무게 변화 {n}회 제외', hwLogNoScale:'저울 없음', hwrSkin:'스킨이 저울로 멈춤', hwrButton:'스킨의 버튼으로 멈춤', hwrVolume:'머신이 자기 물량 계산으로 멈춤', hwrTime:'머신 시간 제한({s}초)으로 멈춤', hwrGateway:'게이트웨이가 저울로 멈춤', hwrTank:'물탱크 부족으로 멈춤', hwrOther:'다른 곳에서 멈춤: 그룹헤드 버튼, 다른 앱 또는 머신', stopHwWNoScale:'저울이 연결돼 있어야 합니다. 없으면 머신이 자기 추정량으로 멈춥니다.', hwTab:'온수', hwFlow:'유량', hwFlowDesc:'머신이 온수를 내리는 속도입니다. 느리면 오래 걸리고, 빠르면 튀거나 멈춘 뒤 조금 더 넘칩니다.', fcDefault:'기본 {v}초', fcReset:'기본값', fcSec:'초', mcalTitle:'머신 유량 보정', mcalDesc:'DE1에는 유량계가 없어 펌프 동작으로 유량을 추정합니다. 이 값은 그 추정에 곱하는 보정값입니다. 온수나 저울 없는 추출이 설정한 양보다 적게(또는 많이) 나올 때 맞춥니다. 머신에 기록되며, 게이트웨이는 따로 기억해 두었다가 다시 연결할 때 되살리지 않습니다. 머신 전원을 껐다 켠 뒤 값이 바뀌었으면 다시 맞추세요.', mcalNow:'현재 값', mcalSave:'머신에 저장', mcalConfirm:'머신 유량 보정을 {a}에서 {b}로 바꿀까요?', mcalSaved:'머신 유량 보정을 저장했습니다', mcalNew:'새 값', flowStopTab:'유량·정지', careTab:'관리·정보', mcalRange:'0.13~2.0 사이로 넣으세요',
     refillKit:'리필 키트', refillKitDesc:'배관 급수 머신은 스스로 물을 채우므로 탱크를 만수로 표시하고 저수위 경고를 띄우지 않습니다. 리필킷 장착 여부는 머신이 보고하며, 그 값이 틀렸을 때만 여기서 지정하세요.', rkOn:'강제 켜기', rkOff:'강제 끄기', rkYes:'있음', rkNo:'없음', rkDetected:'리필 킷 감지됨',
     machineInfo:'머신 정보', serial:'시리얼', firmware:'펌웨어', geminiDesc:'봉투 사진에서 원두 정보를 자동으로 채우는 데 사용. 이 기기에만 저장됩니다.',
     installed:'설치됨', available:'사용 가능', updateFirmware:'펌웨어 업데이트', fwUpToDate:'펌웨어가 최신입니다.', fwUnavailable:'펌웨어 정보 없음', fwConfirm:'펌웨어 {v}를 설치할까요? 몇 분 걸리며, 끝나면 머신 전원을 껐다 켜야 합니다.', updating:'업데이트 중…',
@@ -5489,7 +5498,7 @@ var I18N={
     wfWaterNote:'온수 설정대로 {t}°로 내립니다.',
     wfStage_espresso:'에스프레소', wfStage_water:'온수', wfStage_steam:'스팀',
     wfSaved:'완료', wfRecent:'최근 워크플로우', wfLoaded:'불러왔습니다', wfAll:'전체', wfHistEmpty:'해당하는 기록이 없습니다', wfStartWhere:'위 내용은 이미 머신에 저장됐습니다. 상단의 추출 버튼이나 그룹헤드로 시작하세요.',
-    rsTitle:'추출 피드백', afcTagOwn:'자동', afcTagHeld:'그대로', afcTagDry:'시험', afcTagOff:'꺼짐', stopW:'무게', stopV:'부피', stopCommon:'공통 값', plOpenPage:'플러그인 화면 열기', stopTitle:'추출 정지 배수', stopOwnLbl:'이 프로파일만의 값 사용', stopHint:'이 프로파일을 불러왔을 때만 쓰고, 다른 프로파일은 설정의 공통 값으로 돌아갑니다. 샷에서 배우는 자동 학습도 이 값을 움직입니다.', stopCommonNote:'불러온 프로파일은 자체 값 사용 중: {a}', afcTitle:'유량 보정 (자동)', afcOpen:'플러그인 열기', afcOwn:'Auto Flow Calibration이 이 프로파일에 맞춘 값입니다.', afcOther:'이 프로파일을 불러오면 최근 저울 샷 두 개로 맞춥니다.', afcDry:'시험 모드: 계산만 하고 머신에는 쓰지 않습니다.', afcOff:'자동 유량 보정이 꺼져 있습니다.', afcNone:'아직 이 프로파일로 계산한 값이 없습니다.', afcWhyOther:'그대로 둠: {r}', afcWhy_insufficient_history:'그대로 둠: 이 프로파일의 저울 샷이 두 개 필요합니다.', afcWhy_shots_disagree:'그대로 둠: 최근 두 샷의 결과가 서로 다릅니다.', afcWhy_deadband:'그대로 둠: 지금 값과 차이가 작습니다.', afcWhy_external_override:'그대로 둠: 다른 곳에서 값을 바꿨습니다.', afcWhy_no_scale_data:'그대로 둠: 샷에 저울 기록이 없습니다.', afcWhy_profile_mismatch:'그대로 둠: 샷이 다른 버전의 프로파일입니다.', afcWhy_machine_busy:'그대로 둠: 머신이 사용 중이었습니다.', afcWhy_no_machine:'그대로 둠: 머신이 연결돼 있지 않습니다.', afcWhy_non_de1_machine:'그대로 둠: DE1이 아닙니다.', afcWhy_insufficient_stable_region:'그대로 둠: 샷에 쟴 만한 안정 구간이 없습니다.', ysVolume:'프로파일 {a}ml에서 멈춤', ysStep:'프로파일 {a}g에서 멈춤', ysTime:'프로파일 끝 약 {a}g', ysPast:'지난번 {a}g에서 끝남', ysClock:'프로파일 {n}초에 끝', rsTagChannel:'채널링', rsTagCoarse:'분쇄 굵음', rsTagFine:'분쇄 고움', rsTagTemp:'온도 이탈', rsVRanOut:'목표 무게 전에 프로파일이 끝났습니다', rsMore:'자세히', rsRanOut:'프로파일 시간이 끝나 {y}g에서 멈췄습니다 (목표 {w}g, {p}%)', rsRanOutFix:'마지막 단계를 약 {n}초 늘리세요', rsRanOutWhy:'끝날 때 초당 약 {f}g씩 나오고 있었으니 {n}초를 더 주면 목표에 닿습니다.', rsRanOutTight:'압력이 상한에 걸려 물이 프로파일 요구만큼 나오지 못했습니다. 먼저 분쇄를 바꿔 보고, 그래도 모자라면 마지막 단계를 늘리세요.', rsRanOutYield:'또는 맛이 좋았다면 추출량을 {y}g으로', rsRanOutYieldWhy:'이 프로파일이 정해진 시간에 내리는 양입니다.', rsSetting:'추출 후 분석', rsSettingDesc:'샷이 끝나면 압력·유량·무게 기록을 이 기기에서 바로 분석합니다(AI·인터넷을 쓰지 않음). 추출량이나 시간이 벗어나면 이전 샷 카드에 작게 표시되고, 자세한 내용은 샷 기록에서 볼 수 있습니다.',
+    rsTitle:'추출 피드백', afcTagManual:'수동', afcTagAuto:'자동', afcTagPaused:'멈춤', afcShort:'유량 보정', afcNoSerial:'먼저 플러그인 설정에 DE1 시리얼 번호를 넣으세요.', afcPaused:'보정이 멈췄습니다. 플러그인을 열어 Check again을 누르세요.', afcManualNote:'이 프로파일은 직접 정한 수동 값을 씁니다. 프로파일을 불러올 때 머신에 씁니다.', afcAutoNote:'이 프로파일의 쓸 만한 저울 샷으로 배운 값입니다. 프로파일을 불러올 때 머신에 씁니다.', afcAutoNone:'아직 이 프로파일로 배운 값이 없습니다. 저울을 켜고 추출해 보세요.', mcalAfcOn:'자동 유량 보정 플러그인이 프로파일을 불러올 때마다 이 값을 그 프로파일용 값으로 바꿉니다. 여기서 바꾸면 플러그인이 멈추고, 플러그인 화면에서 확인해야 다시 동작합니다.', afcTagOwn:'자동', afcTagHeld:'그대로', afcTagDry:'시험', afcTagOff:'꺼짐', stopW:'무게', stopV:'부피', stopCommon:'공통 값', plOpenPage:'플러그인 화면 열기', stopTitle:'추출 정지 배수', stopOwnLbl:'이 프로파일만의 값 사용', stopHint:'이 프로파일을 불러왔을 때만 쓰고, 다른 프로파일은 설정의 공통 값으로 돌아갑니다. 샷에서 배우는 자동 학습도 이 값을 움직입니다.', stopCommonNote:'불러온 프로파일은 자체 값 사용 중: {a}', afcTitle:'유량 보정 (자동)', afcOpen:'플러그인 열기', afcOwn:'Auto Flow Calibration이 이 프로파일에 맞춘 값입니다.', afcOther:'이 프로파일을 불러오면 최근 저울 샷 두 개로 맞춥니다.', afcDry:'시험 모드: 계산만 하고 머신에는 쓰지 않습니다.', afcOff:'자동 유량 보정이 꺼져 있습니다.', afcNone:'아직 이 프로파일로 계산한 값이 없습니다.', afcWhyOther:'그대로 둠: {r}', afcWhy_insufficient_history:'그대로 둠: 이 프로파일의 저울 샷이 두 개 필요합니다.', afcWhy_shots_disagree:'그대로 둠: 최근 두 샷의 결과가 서로 다릅니다.', afcWhy_deadband:'그대로 둠: 지금 값과 차이가 작습니다.', afcWhy_external_override:'그대로 둠: 다른 곳에서 값을 바꿨습니다.', afcWhy_no_scale_data:'그대로 둠: 샷에 저울 기록이 없습니다.', afcWhy_profile_mismatch:'그대로 둠: 샷이 다른 버전의 프로파일입니다.', afcWhy_machine_busy:'그대로 둠: 머신이 사용 중이었습니다.', afcWhy_no_machine:'그대로 둠: 머신이 연결돼 있지 않습니다.', afcWhy_non_de1_machine:'그대로 둠: DE1이 아닙니다.', afcWhy_insufficient_stable_region:'그대로 둠: 샷에 쟴 만한 안정 구간이 없습니다.', ysVolume:'프로파일 {a}ml에서 멈춤', ysStep:'프로파일 {a}g에서 멈춤', ysTime:'프로파일 끝 약 {a}g', ysPast:'지난번 {a}g에서 끝남', ysClock:'프로파일 {n}초에 끝', rsTagChannel:'채널링', rsTagCoarse:'분쇄 굵음', rsTagFine:'분쇄 고움', rsTagTemp:'온도 이탈', rsVRanOut:'목표 무게 전에 프로파일이 끝났습니다', rsMore:'자세히', rsRanOut:'프로파일 시간이 끝나 {y}g에서 멈췄습니다 (목표 {w}g, {p}%)', rsRanOutFix:'마지막 단계를 약 {n}초 늘리세요', rsRanOutWhy:'끝날 때 초당 약 {f}g씩 나오고 있었으니 {n}초를 더 주면 목표에 닿습니다.', rsRanOutTight:'압력이 상한에 걸려 물이 프로파일 요구만큼 나오지 못했습니다. 먼저 분쇄를 바꿔 보고, 그래도 모자라면 마지막 단계를 늘리세요.', rsRanOutYield:'또는 맛이 좋았다면 추출량을 {y}g으로', rsRanOutYieldWhy:'이 프로파일이 정해진 시간에 내리는 양입니다.', rsSetting:'추출 후 분석', rsSettingDesc:'샷이 끝나면 압력·유량·무게 기록을 이 기기에서 바로 분석합니다(AI·인터넷을 쓰지 않음). 추출량이나 시간이 벗어나면 이전 샷 카드에 작게 표시되고, 자세한 내용은 샷 기록에서 볼 수 있습니다.',
     rsModeIcon:'사용', rsModeOff:'사용 안 함',
    
     rsYield:'추출량 {y}g (목표 {w}g)', rsYieldOnly:'추출량 {y}g', rsStopOther:'샷이 도중에 멈춰({r}) 이번 무게로는 분쇄를 판단할 수 없습니다', rsVShort:'목표보다 적게 나왔습니다',
@@ -5965,6 +5974,7 @@ function initWebSockets(){
   api('GET','/api/v1/display').then(function(d){ if(d) displayState=d; }).catch(function(){});
   probeDosingSupport();
   reopenDosingWs();
+  startPluginSurfaces();
 }
 
 // ── GHC detection: decide Steam/Flush button behavior ───────────────
@@ -6055,6 +6065,7 @@ function onMachineState(ms,prev){
   var inEspresso=(ms.state==='espresso');
   if(ms.state!==prev) syncCarouselLock();
   if(prev==='espresso'&&ms.state!=='espresso') epFlushPendingWf();
+  if(inEspresso&&prev!=='espresso') pluginPageShotStarted();
   // Only the preinfusion + pouring substates are real extraction. preparingForShot
   // (heating/prep) and pouringDone (ending) are still the espresso state but must
   // not feed the graph -- there the profile display drives things, not live data.
@@ -9640,7 +9651,8 @@ function syncStopCell(){
   var c=ys.hidden?null:profileStop();
   cell.hidden=!c;
   setText(lbl,c?t(stopLabelKey(c)):'');
-  cell.classList.toggle('short',!!c&&ys.classList.contains('short')); }
+  cell.classList.toggle('short',!!c&&ys.classList.contains('short'));
+  renderPluginTiles(); }
 // The dose has no range of its own, only bounds no dose gets near, so a typo
 // cannot send something absurd. A range stored by an older version is ignored.
 var DOSE_MIN=1, DOSE_MAX=60;
@@ -9828,6 +9840,7 @@ function syncTempOrig(){
   // the place is kept either way, so what stops the shot does not move
   el.classList.toggle('off',!on);
   el.setAttribute('aria-hidden',on?'false':'true');
+  renderPluginTiles();
   if(!on) return;
   var o=brewTempOrigC();
   setText(document.getElementById('tempProfV'),convTemp(o).toFixed(1));
@@ -11341,7 +11354,8 @@ function stopKeypad(x){
 // The DE1 measures the water it pumps and stops hot water, and a shot with no
 // scale, on that measurement. When it reads high the cup gets less than was
 // set. The multiplier corrects the measurement itself; the gateway writes it
-// to the machine and keeps it for that machine.
+// to the machine. From Decaid 0.9.4 the gateway keeps no copy and never
+// re-applies it on reconnect, so the machine's own value is the only one.
 var _mcal={cur:null,next:null,known:false}, MCAL_MIN=0.13, MCAL_MAX=2.0;
 function loadMachineCal(){
   return api('GET','/api/v1/machine/calibration').then(function(r){
@@ -11355,12 +11369,20 @@ function renderMachineCal(){
 function mcalHtml(){
   var cur=_mcal.cur, val=(_mcal.next!=null)?_mcal.next:cur;
   return '<div class="set-desc" style="margin-bottom:8px">'+escapeHtml(t('mcalDesc'))+'</div>'
+    +mcalAfcHtml()
     +'<div class="mcal-now">'+escapeHtml(t('mcalNow'))+': <b>'+(cur==null?'\u2014':cur.toFixed(3))+'</b></div>'
     +'<div class="mcal-new"><label>'+escapeHtml(t('mcalNew'))+'</label>'
       +'<div class="grind-stepper"><button class="ms-btn" onclick="mcalStep(-0.01)"'+(cur==null?' disabled':'')+'>\u2212</button>'
       +'<button type="button" class="mcal-val" id="mcalNew" onclick="mcalKeypad()"'+(cur==null?' disabled':'')+'>'+(val==null?'':val.toFixed(3))+'</button>'
       +'<button class="ms-btn" onclick="mcalStep(0.01)"'+(cur==null?' disabled':'')+'>+</button></div>'
       +'<button class="m-btn primary" onclick="mcalSave()"'+(cur==null?' disabled':'')+'>'+escapeHtml(t('mcalSave'))+'</button></div>'; }
+// With Auto Flow Calibration writing, a value set here is not the last word:
+// the plugin sets its own per profile, and treats a change from here as an
+// outside edit that pauses it until it is reviewed in its page.
+function mcalAfcHtml(){
+  if(!afcWrites(_afc)) return '';
+  return '<div class="mcal-afc"><span>'+escapeHtml(t('mcalAfcOn'))+'</span>'
+    +'<button type="button" class="m-btn" onclick="afcOpen()">'+escapeHtml(t('afcOpen'))+'</button></div>'; }
 function mcalInputVal(){ return (_mcal.next!=null)?_mcal.next:_mcal.cur; }
 function mcalSetNext(v){
   _mcal.next=Math.round(v*1000)/1000;
@@ -11848,7 +11870,7 @@ function openPluginPage(id,opts){
   if(_plOv) closePluginPage();
   var src=pluginUiSrc(id,opts.view,opts.context);
   var ov=document.createElement('div'); ov.className='pl-ov'; ov.id='pluginOverlay';
-  var box=document.createElement('div'); box.className='pl-box'+(opts.full?' full':'');
+  var box=document.createElement('div'); box.className='pl-box'+(opts.full?' full':'')+(opts.fit&&!opts.full?' pending':'');
   var fr=document.createElement('iframe');
   fr.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms');
   fr.title=opts.name||id; fr.src=src;
@@ -11856,7 +11878,7 @@ function openPluginPage(id,opts){
   x.setAttribute('aria-label',t('close')); x.textContent='\u00d7';
   box.appendChild(fr); box.appendChild(x); ov.appendChild(box);
   var origin=''; try{ origin=new URL(src).origin; }catch(_){}
-  var st={ov:ov,box:box,frame:fr,origin:origin,onClose:opts.onClose||null};
+  var st={ov:ov,box:box,frame:fr,origin:origin,onClose:opts.onClose||null,closeOnShot:opts.closeOnShot===true};
   st.onMsg=function(e){ pluginPageMessage(st,e); };
   st.onKey=function(e){ if(e.key==='Escape'&&!document.getElementById('keypadOverlay').classList.contains('show')) closePluginPage(); };
   window.addEventListener('message',st.onMsg);
@@ -11873,7 +11895,7 @@ function openPluginPage(id,opts){
 function closePluginPage(){
   var st=_plOv; if(!st) return;
   _plOv=null;
-  clearTimeout(st.timer);
+  clearTimeout(st.timer); clearTimeout(st.fitTimer);
   window.removeEventListener('message',st.onMsg);
   document.removeEventListener('keydown',st.onKey);
   if(st.ov.parentNode) st.ov.parentNode.removeChild(st.ov);
@@ -11882,13 +11904,25 @@ function pluginPageMessage(st,e){
   if(_plOv!==st||!st.frame||e.source!==st.frame.contentWindow) return;
   var d=e.data||{}, ty=d.type;
   if(ty==='streamline:close'){ closePluginPage(); return; }
-  if(ty==='streamline:ready'){ st.ready=true; clearTimeout(st.timer); return; }
+  if(ty==='streamline:ready'){ st.ready=true; clearTimeout(st.timer);
+    // fit waits for a size; a page that never sends one gets the plain window
+    if(st.box.classList.contains('pending')) st.fitTimer=setTimeout(function(){ st.box.classList.remove('pending'); },300);
+    return; }
   if(e.origin!==st.origin) return;
-  if(ty==='streamline:size'){
-    if(st.box.classList.contains('full')) return;
-    var f=fitPluginBox(d.width,d.height); if(!f) return;
-    st.box.style.width=f.w+'px'; st.box.style.height=f.h+'px'; st.box.classList.add('fit'); }
+  if(ty==='streamline:size') pluginPageSized(st,d.width,d.height);
   else if(ty==='streamline:numpad') pluginNumpad(st,d); }
+function pluginPageSized(st,w,h){
+  if(st.box.classList.contains('full')) return;
+  var f=fitPluginBox(w,h); if(!f) return;
+  clearTimeout(st.fitTimer);
+  st.box.style.width=f.w+'px'; st.box.style.height=f.h+'px';
+  st.box.classList.add('fit'); st.box.classList.remove('pending'); }
+// closeOnShot: the page is told the shot started and then put away, so it
+// never covers the shot.
+function pluginPageShotStarted(){
+  var st=_plOv; if(!st||!st.closeOnShot) return;
+  try{ st.frame.contentWindow.postMessage({type:'streamline:espresso-start'},st.origin||'*'); }catch(_){}
+  closePluginPage(); }
 function pluginNumpadInput(raw){
   if(!raw||typeof raw!=='object') return null;
   var min=+raw.min, max=+raw.max;
@@ -11910,19 +11944,44 @@ function pluginNumpad(st,d){
     onOk:function(v){ reply(v==null?null:Math.max(n.min,Math.min(n.max,+(+v).toFixed(n.decimals)))); },
     onCancel:function(){ setTimeout(function(){ reply(null); },0); } }); }
 // Auto Flow Calibration sets the machine's flow multiplier for the profile
-// that is loaded, from that profile's last two weighed shots. The editor says
-// what it holds for the profile open in it.
+// that is loaded. 1.x worked it out from that profile's last two weighed
+// shots; 2.x keeps a value per profile, Manual (keyed by title) or what Auto
+// learned (keyed by title, version and steps), and writes it when the profile
+// is loaded. The two report different status shapes. The editor says what it
+// holds for the profile open in it.
 var AFC_ID='auto-flow-cal.reaplugin', _afc=null;
+function afcIsV2(s){ return !!(s&&s.plugin&&s.schemaVersion==null&&typeof s.enabled==='boolean'&&s.machines&&typeof s.machines==='object'); }
 function afcLoad(){
   return api('GET','/api/v1/plugins/'+AFC_ID+'/status')
-    .then(function(s){ _afc=(s&&s.schemaVersion===1&&s.plugin)?s:null; },function(){ _afc=null; })
-    .then(syncAfcRow); }
+    .then(function(s){ _afc=(s&&s.plugin&&(s.schemaVersion===1||afcIsV2(s)))?s:null; },function(){ _afc=null; })
+    .then(function(){ syncAfcRow(); if(_mcal.known) renderMachineCal(); }); }
 function syncAfcRow(){
   var el=document.getElementById('epAfc'); if(!el) return;
   var h=afcLineHtml(_afc,editing&&editing.profile&&editing.profile.title);
   el.hidden=!h; el.innerHTML=h; }
+function afcWrites(s){ return !!s&&(afcIsV2(s)?s.calibrationWritesAllowed===true:!!(s.plugin&&s.plugin.enabled&&!s.plugin.dryRun)); }
+function afcV2Machine(s){ var m=s.machines['s:'+(s.expectedSerial||'')]; return (m&&typeof m==='object')?m:null; }
+function afcV2Learned(m,title){
+  var v=null;
+  Object.keys(m.programs||{}).forEach(function(k){
+    if(k.indexOf('p:')!==0) return;
+    var o=null; try{ o=JSON.parse(k.slice(2)); }catch(_){ return; }
+    var r=m.programs[k]; if(!o||o.title!==title||!r) return;
+    var x=(r.applied>0)?r.applied:(r.target>0?r.target:null); if(x) v=x; });
+  return v; }
+function afcV2Line(s,title){
+  var m=afcV2Machine(s), manual=m&&m.overrides?m.overrides['t:'+title]:undefined;
+  var isManual=typeof manual==='number'&&manual>0;
+  var cur=isManual?manual:(m?afcV2Learned(m,title):null);
+  var note, tag=isManual?t('afcTagManual'):t('afcTagAuto');
+  if(!s.enabled){ note=t('afcOff'); tag=t('afcTagOff'); }
+  else if(!s.expectedSerial){ note=t('afcNoSerial'); tag=t('afcTagOff'); }
+  else if(!s.calibrationWritesAllowed){ note=t('afcPaused'); tag=t('afcTagPaused'); }
+  else note=isManual?t('afcManualNote'):cur?t('afcAutoNote'):t('afcAutoNone');
+  return {cur:cur,tag:tag,note:note}; }
 function afcLineHtml(s,title){
   if(!s||!s.plugin) return '';
+  if(afcIsV2(s)){ var l=afcV2Line(s,title); return afcRowHtml(l.cur?'×'+(+l.cur).toFixed(3):'',l.tag,l.note); }
   var m=s.machine||{}, cal=m.calibration||{}, dec=(s.evaluation&&s.evaluation.lastDecision)||null;
   var active=!!title&&s.profile&&s.profile.activeTitle===title;
   var cur=(active&&m.currentMultiplier>0)?'\u00d7'+(+m.currentMultiplier).toFixed(3):'';
@@ -11934,13 +11993,144 @@ function afcLineHtml(s,title){
   else if(dec&&dec.reason) note=afcWhy(dec.reason);
   else note=t('afcNone');
   var tag=!s.plugin.enabled?t('afcTagOff'):!active?'':s.plugin.dryRun?t('afcTagDry'):cal.ownsCurrentMultiplier?t('afcTagOwn'):t('afcTagHeld');
+  return afcRowHtml(cur,tag,note); }
+function afcRowHtml(cur,tag,note){
   return '<span>'+escapeHtml(t('afcTitle'))+'</span>'
     +'<button type="button" class="ep-calbtn" title="'+escapeAttr(note)+'" aria-label="'+escapeAttr(t('afcOpen')+': '+note)+'"'
-    +' onclick="openPluginPage(AFC_ID,{name:\'Auto Flow Calibration\',onClose:afcLoad})">'
+    +' onclick="afcOpen()">'
     +'<b>'+(cur||'\u2014')+'</b>'+(tag?'<small>'+escapeHtml(tag)+'</small>':'')+'<i>\u203a</i></button>'; }
+function afcOpen(){ return openPluginFromSettings(AFC_ID,'Auto Flow Calibration'); }
 var AFC_WHY=['insufficient_history','shots_disagree','deadband','external_override','no_scale_data',
   'profile_mismatch','machine_busy','no_machine','non_de1_machine','insufficient_stable_region'];
 function afcWhy(r){ return AFC_WHY.indexOf(r)>=0?t('afcWhy_'+r):t('afcWhyOther').replace('{r}',r); }
+// ── Plugin surfaces ─────────────────────────────────────────────────
+// A plugin that declares an http `skin` endpoint answers it with small fixed
+// kinds of UI, the contract Streamline defines (docs/plugin-surfaces.md in
+// streamline-js), so one answer works on both skins. No plugin script runs
+// here: the answer is checked, drawn with textContent, and its actions come
+// from a fixed list. This skin draws the line or hint for the temperature
+// tile, opens pages, follows `live` pushes and honours `settingsOpen`; kinds
+// and tiles it does not draw are ignored, so a newer plugin shows less
+// rather than failing.
+var PS_TILES=['dose','drink','grind','temperature'], PS_ID_RE=/^[A-Za-z0-9_-]{1,40}$/,
+  PS_MAX=16, PS_READ_MS=2000, PS_POLL_MS=60000;
+var _ps={order:[],by:{},meta:{},live:{},poll:null,last:0};
+function psStr(v,max){ return (typeof v==='string'&&v.length>=1&&v.length<=max)?v:null; }
+function psOpenAction(a){
+  if(!a||typeof a!=='object'||a.type!=='open') return null;
+  if(a.view!=null&&!(typeof a.view==='string'&&PS_ID_RE.test(a.view))) return null;
+  return {view:a.view||null,overlay:a.presentation==='overlay',fit:a.fit===true,
+    full:a.size==='full',closeOnShot:a.closeOnShot===true}; }
+function parseSkinAnswer(a){
+  if(!a||typeof a!=='object'||a.version!==1) return null;
+  var out=[], ids={}, slots={};
+  (Array.isArray(a.surfaces)?a.surfaces.slice(0,PS_MAX):[]).forEach(function(s){
+    if(!s||typeof s!=='object'||typeof s.id!=='string'||!PS_ID_RE.test(s.id)||ids[s.id]) return;
+    ids[s.id]=1;
+    if((s.kind!=='tile-line'&&s.kind!=='tile-hint')||PS_TILES.indexOf(s.tile)<0) return;
+    var text=psStr(s.text,s.kind==='tile-line'?40:24); if(text==null) return;
+    var slot=s.tile+':'+s.kind; if(slots[slot]) return; slots[slot]=1;
+    out.push({id:s.id,kind:s.kind,tile:s.tile,text:text,title:psStr(s.title,80),
+      active:s.active===true,action:psOpenAction(s.action)}); });
+  var live=(a.live&&typeof a.live==='object'&&typeof a.live.endpoint==='string'&&PS_ID_RE.test(a.live.endpoint))?a.live.endpoint:null;
+  var so=psOpenAction(a.settingsOpen);
+  return {surfaces:out,live:live,settingsOpen:(so&&so.overlay)?so:null}; }
+function psDeclares(p,id,type){
+  var a=p&&p.api; a=Array.isArray(a)?a:(a?[a]:[]);
+  return a.some(function(e){ return e&&e.id===id&&e.type===type; }); }
+function loadPluginSurfaces(){
+  _ps.last=Date.now();
+  return api('GET','/api/v1/plugins',null,PS_READ_MS).then(function(list){
+    var ps=(Array.isArray(list)?list:[]).filter(function(p){ return p&&p.loaded&&typeof p.id==='string'&&psDeclares(p,'skin','http'); });
+    _ps.order=ps.map(function(p){ return p.id; });
+    var meta={}; ps.forEach(function(p){ meta[p.id]={name:p.name||p.id,api:p.api}; }); _ps.meta=meta;
+    Object.keys(_ps.by).forEach(function(id){ if(!meta[id]) delete _ps.by[id]; });
+    Object.keys(_ps.live).forEach(function(id){ if(!meta[id]) psCloseLive(id); });
+    return Promise.all(ps.map(function(p){ return psReadSkin(p.id); })); },function(){})
+    .then(renderPluginTiles); }
+function psReadSkin(id){
+  return api('GET','/api/v1/plugins/'+encodeURIComponent(id)+'/skin',null,PS_READ_MS).then(function(a){
+    var r=parseSkinAnswer(a), m=_ps.meta[id];
+    _ps.by[id]=r;
+    psSyncLive(id,(r&&r.live&&m&&psDeclares(m,r.live,'websocket'))?r.live:null); },
+    function(){ _ps.by[id]=null; }); }
+function psRefresh(id){
+  if(!_ps.meta[id]) return Promise.resolve();
+  if(id===AFC_ID) afcLoad();
+  return psReadSkin(id).then(renderPluginTiles); }
+// Any message on the plugin's socket means its answer changed. The first of
+// a burst is acted on at once, the rest folded into one more read 300 ms on.
+function psSyncLive(id,ep){
+  var L=_ps.live[id]; if(L&&L.ep===ep) return;
+  if(L) psCloseLive(id);
+  if(!ep) return;
+  L={ep:ep,ws:null,t:null,more:false,opened:false,dead:false,retry:null}; _ps.live[id]=L;
+  psOpenLive(id,L); }
+function psOpenLive(id,L){
+  if(L.dead) return;
+  var ws; try{ ws=new WebSocket(GATEWAY.ws+'/ws/v1/plugins/'+encodeURIComponent(id)+'/'+encodeURIComponent(L.ep)); }catch(_){ return; }
+  L.ws=ws;
+  ws.onopen=function(){ if(L.opened) psOnLive(id); L.opened=true; };
+  ws.onmessage=function(){ psOnLive(id); };
+  ws.onclose=function(){ L.ws=null; if(!L.dead) L.retry=setTimeout(function(){ psOpenLive(id,L); },5000); };
+  ws.onerror=function(){ try{ ws.close(); }catch(_){} }; }
+function psOnLive(id){
+  var L=_ps.live[id]; if(!L) return;
+  if(L.t){ L.more=true; return; }
+  psRefresh(id);
+  L.t=setTimeout(function fold(){ L.t=null; if(!L.more) return;
+    L.more=false; psRefresh(id); L.t=setTimeout(fold,300); },300); }
+function psCloseLive(id){
+  var L=_ps.live[id]; if(!L) return;
+  L.dead=true; clearTimeout(L.t); clearTimeout(L.retry);
+  if(L.ws) try{ L.ws.close(); }catch(_){}
+  delete _ps.live[id]; }
+function psStopLive(){ Object.keys(_ps.live).forEach(psCloseLive); }
+function psTile(tile){
+  var kinds=['tile-line','tile-hint'];
+  for(var k=0;k<kinds.length;k++) for(var i=0;i<_ps.order.length;i++){
+    var r=_ps.by[_ps.order[i]]; if(!r) continue;
+    for(var j=0;j<r.surfaces.length;j++){ var s=r.surfaces[j];
+      if(s.tile===tile&&s.kind===kinds[k]) return {plugin:_ps.order[i],s:s}; } }
+  return null; }
+function psLabel(id){ return id===AFC_ID?t('afcShort'):((_ps.meta[id]&&_ps.meta[id].name)||id); }
+// The temperature row has three places: the temperature, what the profile
+// had (kept in place even while empty) and what ends the shot (usually
+// empty). The line takes the third when it is free, else the second when the
+// profile's is empty, else it waits.
+function renderPluginTiles(){
+  var cell=document.getElementById('plgTempCell'); if(!cell||!_ps) return;
+  var prof=document.getElementById('tempProf'), stop=document.getElementById('stopCell');
+  var hit=psTile('temperature');
+  var place=!hit?0:(stop&&!stop.hidden)?((prof&&prof.classList.contains('off'))?2:0):3;
+  if(prof) prof.classList.toggle('ps-yield',place===2);
+  cell.hidden=!place;
+  if(!place){ cell.style.gridColumn=''; return; }
+  cell.style.gridColumn=String(place);
+  setText(document.getElementById('plgTempLbl'),psLabel(hit.plugin));
+  setText(document.getElementById('plgTempV'),hit.s.text);
+  cell.title=hit.s.title||'';
+  cell.classList.toggle('on',hit.s.active);
+  cell.disabled=!hit.s.action; }
+function psTapTile(tile){
+  var hit=psTile(tile); if(!hit||!hit.s.action) return;
+  psOpen(hit.plugin,hit.s.action); }
+function psOpen(id,a){
+  if(!a.overlay){ pluginGoTo(pluginPageUrl(id,a.view)); return null; }
+  return openPluginPage(id,{view:a.view,fit:a.fit,full:a.full,closeOnShot:a.closeOnShot,
+    name:psLabel(id),onClose:function(){ psRefresh(id); }}); }
+// Settings > Open: the answer is read on the tap, so a slow or failing read
+// just opens the page as before.
+function openPluginFromSettings(id,name){
+  var done=function(a){ if(a) psOpen(id,a);
+    else openPluginPage(id,{name:name||id,onClose:function(){ psRefresh(id); if(id===AFC_ID&&!_ps.meta[id]) afcLoad(); }}); };
+  return api('GET','/api/v1/plugins/'+encodeURIComponent(id)+'/skin',null,PS_READ_MS)
+    .then(function(a){ var r=parseSkinAnswer(a); done(r&&r.settingsOpen); },function(){ done(null); }); }
+function startPluginSurfaces(){
+  loadPluginSurfaces();
+  clearInterval(_ps.poll); _ps.poll=setInterval(loadPluginSurfaces,PS_POLL_MS);
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden&&Date.now()-_ps.last>2000) loadPluginSurfaces(); }); }
 function pluginHasUI(p){ var a=p.api; if(!a) return false; a=Array.isArray(a)?a:[a]; return a.some(function(e){ return e&&e.id==='ui'&&e.type==='http'; }); }
 function renderPluginList(){ var box=document.getElementById('pluginList'); if(!box) return; box.innerHTML='';
   if(!pluginsCache.length){ box.innerHTML='<div class="ls-empty">'+t('noPlugins')+'</div>'; return; }
@@ -12048,7 +12238,7 @@ function pluginCfgHeadHtml(p){
   var h='';
   if(p.description||pluginHasUI(p)) h+='<div class="pcf-head">'
     +(p.description?'<div class="pcf-desc">'+escapeHtml(p.description)+'</div>':'<span></span>')
-    +(pluginHasUI(p)?'<button type="button" class="m-btn primary" onclick="openPluginPage(pluginCfgId,{name:document.getElementById(\'pluginCfgTitle\').textContent})">'
+    +(pluginHasUI(p)?'<button type="button" class="m-btn primary" onclick="openPluginFromSettings(pluginCfgId,document.getElementById(\'pluginCfgTitle\').textContent)">'
       +escapeHtml(t('plOpenPage'))+'</button>':'')+'</div>';
   h+='<div class="pcf-ver">v'+escapeHtml(p.version||'')+(p.author?' \u00b7 '+escapeHtml(p.author):'')+'</div>';
   return h; }

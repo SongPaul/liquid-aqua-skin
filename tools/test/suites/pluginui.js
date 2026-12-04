@@ -103,6 +103,11 @@ test('the plugin list opens a page over the skin, not a new window', function (T
   var box = document.createElement('div'); box.id = 'pluginList';
   var had = document.getElementById('pluginList');
   if (!had) document.body.appendChild(box);
+  function restore() {
+    window.open = was.open; pluginsCache = was.cache; cleanPluginPage();
+    closeModal(null, 'pluginCfgOverlay');
+    if (!had) box.remove(); else renderPluginList();
+  }
   try {
     pluginsCache = [{ id: 'auto-flow-cal.reaplugin', name: 'Auto Flow Calibration', loaded: true,
       description: 'Automatically calibrate DE1 flow', version: '1.4.0',
@@ -119,13 +124,18 @@ test('the plugin list opens a page over the skin, not a new window', function (T
     var page = document.querySelector('#pluginCfgHead .m-btn');
     T.ok(!!page && page.textContent === t('plOpenPage'), 'and a button for its own page');
     page.click();
+  } catch (e) { restore(); throw e; }
+  // the plugin's skin answer is read on the tap, for the overlay it offers
+  var waited = 0;
+  return new Promise(function (done) {
+    (function poll() {
+      if (document.getElementById('pluginOverlay') || waited >= 3000) return done();
+      waited += 50; setTimeout(poll, 50);
+    })();
+  }).then(function () {
     T.eq(opened, 0, 'no new window');
     T.ok(!!document.getElementById('pluginOverlay'), 'the overlay');
-  } finally {
-    window.open = was.open; pluginsCache = was.cache; cleanPluginPage();
-    closeModal(null, 'pluginCfgOverlay');
-    if (!had) box.remove(); else renderPluginList();
-  }
+  }).then(restore, function (e) { restore(); throw e; });
 });
 
 // Auto Flow Calibration sets the machine's flow multiplier for the loaded
@@ -147,7 +157,7 @@ test('the loaded profile shows the multiplier the plugin set for it', function (
   var h = afcLineHtml(AFC_STATUS, 'D-Flow / default');
   T.ok(h.indexOf('×0.985') >= 0, h);
   T.ok(h.indexOf(t('afcOwn')) >= 0, 'said to be the plugin’s');
-  T.ok(h.indexOf('openPluginPage') >= 0, 'opens the plugin');
+  T.ok(h.indexOf('afcOpen()') >= 0, 'opens the plugin');
 });
 
 test('another profile says it is set when it is loaded', function (T) {
