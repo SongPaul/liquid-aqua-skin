@@ -420,7 +420,7 @@ Settings is a list of categories, each with its own tabs. On an upright tablet o
 | **Machine** | Four tabs. **Tank** (refill warning, refill kit); **Flow & stop** (stop timing with the learned shot stop, hot water: flow, scale stop, stopping in the skin, and the machine flow calibration); **Machine settings** (USB charger, fan, tank heater, steam purge, sleep after inactivity); **Care & info** (clean, descale, air purge, machine info, sensor calibration read only) |
 | **Scale** | refuse to start without a scale, room to reach the target, and what to do with the scale when the machine sleeps |
 | **Phone** | the address and QR code for the [phone app](#phone) |
-| **Updates** | **Firmware** (update, or upload a file), **App update** for Decaid, **Skin** release history |
+| **Updates** | **Firmware** (update, upload a file, or **Check published firmware** on Decaid 0.9.5, which only looks up the newest release for the machine and says whether the app already carries it), **App update** for Decaid (with the reason from the log when it fails), **Skin** release history |
 | **AI** | the provider (Gemini, Claude or OpenAI) and its key, with a key check. **What the reader remembers** |
 | **Plugins** | installed plugins, and grinder plugins with their GitHub addresses. On Decaid 0.9.2, or once the gateway refuses a change for want of a token, plugins are installed, switched and configured in the Decaid app, and this page says so instead of offering switches that would be refused |
 
@@ -505,7 +505,11 @@ In the browser the same keys are kept with an `aurora_` prefix.
 
 **There is no update button.** On Decaid 0.9.2, or with extension management protection turned on, skin updates are installed from the Decaid app: Web Interface on the dashboard, then the menu at the top right, then Check for updates. From 0.9.3 the button is there unless the gateway has refused it.
 
-**Saves fail and Settings warns about the address.** Decaid 0.9.3 takes settings and extension changes only from a page opened by a number (`localhost`, `127.0.0.1` or the tablet's IP address), not by a name such as `decaid.local`. Open the skin by the address the warning gives.
+**Saves fail, or nothing works, and a banner warns about the address.** Decaid 0.9.3 and 0.9.4 take settings and extension changes only from a page opened by a number (`localhost`, `127.0.0.1` or the tablet's IP address), not by a name such as `decaid.local`; from 0.9.5 the gateway refuses every request from such a page, so the skin shows a banner across the top. Open the skin by the tablet's IP address, or add the name on the tablet under Decaid Settings › Security › Allowed host names.
+
+**The in-app update fails.** When an app update fails, Settings › Updates › App update reads the gateway's log and says why under the error (Decaid 0.9.4 and later log it): a signature the tablet could not read (Android 9 and 10 firmware, Decaid #1282), a different signer, a damaged or unfinished download, or a failed check. **Copy diagnostics** copies the versions and the log lines for an issue. If the update asks for approval, allow Decaid under Settings › Apps › Special app access › Install unknown apps on the tablet. Installing the release APK over the app keeps all data; do not uninstall.
+
+**Firmware or flow calibration says to use the Decaid app.** With **Require authorization for extension management** on (Decaid 0.9.5), firmware, calibration and advanced-settings writes need a token a skin page does not have. Do them in the Decaid app's own settings, or turn the protection off.
 
 **The tank is red and the water is not hot.** The tank is at or below the refill level. On a plumbed machine, set *Refill kit* in Settings › Machine › Tank.
 

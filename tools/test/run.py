@@ -13,8 +13,15 @@ DOM. The throwaway copy is always removed.
 A gateway is expected at 127.0.0.1:8080 (SB_HOST / SB_PORT override). The
 cases put the skin into the state they assert on, so they do not care which
 devices are connected -- but the page has to boot.
+
+Decaid 0.9.5 answers a browser only from the device's own origins: the port
+of the skin it is serving, the API port and the docs port. A page on this
+runner's own port is refused, so when the gateway refuses it the runner points
+the gateway's skin folder (webUiPath) at this repository for the run, loads the
+suites from the gateway's skin port, and puts the folder back afterwards.
 """
 import io
+import json
 import os
 import re
 import shutil
@@ -24,10 +31,64 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.error
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKIN = os.path.abspath(os.path.join(HERE, '..', '..'))
 SUITES = os.path.join(HERE, 'suites')
+GATEWAY = 'http://%s:%s' % (os.environ.get('SB_HOST', '127.0.0.1'),
+                            os.environ.get('SB_PORT', '8080'))
+
+
+def gateway(method, path, body=None, headers=None, timeout=10):
+    h = dict(headers or {})
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode('utf-8')
+        h['Content-Type'] = 'application/json'
+    req = urllib.request.Request(GATEWAY + path, data=data, headers=h, method=method)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        raw = r.read()
+    return json.loads(raw.decode('utf-8')) if raw else None
+
+
+def origin_admitted(port):
+    try:
+        gateway('GET', '/api/v1/manifest', headers={'Origin': 'http://127.0.0.1:%d' % port})
+        return True
+    except urllib.error.HTTPError as e:
+        return e.code != 403
+    except Exception:
+        return True
+
+
+def same_path(a, b):
+    return os.path.normcase(os.path.abspath(a or '')) == os.path.normcase(os.path.abspath(b or ''))
+
+
+class GatewayServed(object):
+    """The gateway serves this repository for the run, then its own folder again."""
+
+    def __enter__(self):
+        self.was = (gateway('GET', '/api/v1/settings') or {}).get('webUiPath')
+        gateway('POST', '/api/v1/settings', {'webUiPath': SKIN})
+        deadline = time.time() + 20
+        while time.time() < deadline:
+            st = gateway('GET', '/api/v1/webui/server/status') or {}
+            if st.get('serving') and st.get('port') and same_path(st.get('path'), SKIN):
+                return st['port']
+            time.sleep(0.5)
+        self.__exit__(None, None, None)
+        sys.exit('the gateway did not start serving ' + SKIN)
+
+    def __exit__(self, *exc):
+        if self.was and not same_path(self.was, SKIN):
+            try:
+                gateway('POST', '/api/v1/settings', {'webUiPath': self.was})
+            except Exception as e:
+                print('could not put the gateway skin folder back to %s: %s' % (self.was, e))
+        return False
 
 CHROME = [
     r'C:\Program Files\Google\Chrome\Application\chrome.exe',
@@ -141,7 +202,12 @@ def main(argv):
     srv = serve(SKIN, port)
     time.sleep(0.2)
     failed = []
+    served = None
     try:
+        if not origin_admitted(port):
+            served = GatewayServed()
+            port = served.__enter__()
+            print('(the gateway refuses this runner\'s origin; loading suites from its skin port %d)\n' % port)
         for name in names:
             started = time.time()
             name, green, body = run_suite(name, port)
@@ -152,6 +218,8 @@ def main(argv):
             if not green:
                 failed.append(name)
     finally:
+        if served:
+            served.__exit__(None, None, None)
         srv.shutdown()
 
     if failed:

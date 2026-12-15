@@ -857,6 +857,13 @@ body.night .ls-flag{color:#fbbf24;background:rgba(245,158,11,.18)}
 .ag-modal{max-width:520px}
 .ag-more{margin-top:8px}
 .mcal-now{font-size:13px;color:var(--ink);margin:4px 0 10px}
+.origin-banner{position:fixed;top:0;left:0;right:0;z-index:900;padding:10px 16px;background:#fef3c7;color:#78350f;font-size:15px;line-height:1.45;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.origin-banner[hidden]{display:none}
+body.night .origin-banner{background:#451a03;color:#fde68a}
+.app-why{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--la-accent-soft)}
+.app-why .set-desc{margin:0 0 6px}
+.app-why code{display:block;font-size:12px;line-height:1.4;white-space:pre-wrap;word-break:break-all;color:var(--ink-soft);margin:4px 0}
+.app-why .m-btn{margin-top:6px}
 .mcal-afc{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--la-accent-soft);color:var(--ink);font-size:13px;line-height:1.4}
 .mcal-afc>span{flex:1;min-width:0}
 .mcal-next{color:var(--accent)}
@@ -3541,6 +3548,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
 </style>
 </head>
 <body>
+<div class="origin-banner" id="originBanner" role="alert" hidden></div>
 <div class="stage-wrap">
 <div class="app">
 
@@ -4689,7 +4697,7 @@ var I18N={
     vizGraph:'Visualizer shot',
     catSkin:'Skin', skinHistory:'Update history', 
     pluginViaApp:'Plugins are installed, switched and set up in the Decaid app, under Plugins on its dashboard.', skinViaApp:'Skin updates are installed from the Decaid app: Web Interface on its dashboard, then the menu at the top right, then Check for updates.', skinOpenApp:'Open the Decaid app', autoUpdViaApp:'Automatic updates are turned on in the Decaid app’s settings.', skinUpToDate:'This skin is up to date.',
-    skinCheck:'Check for updates', skinChecking:'Checking\u2026', skinUpdated:'Updated \u2014 reload to use it', skinThrottled:'Decaid is busy checking. Try again shortly.', originRefused:'Decaid does not take changes from this page\u2019s address.', originName:'This page is open by the name {h}, and Decaid takes changes only from a page opened by its number, so saves here will fail.', originOpenAt:'Open {u} instead.', originOpenIp:'Open it by the tablet\u2019s IP address instead, as the Decaid app shows it.', appLocalApproval:'Approve the install on the tablet itself.', skinCheckFailed:'Update check failed',
+    skinCheck:'Check for updates', skinChecking:'Checking\u2026', skinUpdated:'Updated \u2014 reload to use it', skinThrottled:'Decaid is busy checking. Try again shortly.', originRefused:'Decaid does not take changes from this page\u2019s address.', originName:'This page is open by the name {h}. Decaid refuses requests from a page opened by a name it has not been told to allow (from 0.9.5 every request, before that saves).', originOpenAt:'Open {u} instead.', originOpenIp:'Open it by the tablet\u2019s IP address instead, as the Decaid app shows it.', appLocalApproval:'Decaid is not allowed to install apps yet. On the tablet open Settings > Apps > Special app access > Install unknown apps > Decaid, allow it and press Update again, or update from the Decaid app\u2019s own settings, which asks for it.', skinCheckFailed:'Update check failed',
     skinNewer:'v{v} is available.', skinNewsFail:'Could not load the update history.',
     skinInstalledTag:'running', skinAll:'All releases',
     skinStale:'v{v} is installed but this page is still running v{r}. Reload to use it.', skinReload:'Reload', reloadBusy:'Wait until the machine has finished, then reload.',
@@ -4880,7 +4888,7 @@ var I18N={
     connFind:'Scan again', connStUp:'connected', connStWorking:'working', connStConnecting:'Connecting', connRetrying:'Searching again\u2026',
     connStSeen:'found', connStAway:'remembered, out of range',
     connViaPlugin:'plugin', connOwned:'Held by the machine',
-    thermo:'Thermometer', doser:'Bean doser', dzTitle:'Dispense beans', dzBeanTab:'Bean', dzBeans:'Beans', dzAllAsk:'Dispense {g} g from every module?', dzXTab:'XDOSING', dzPick:'Use', dzInUse:'In use', dzSlot:'Doser {n}', dzNoBean:'No bean', dzGo:'Dispense', dzDispense:'Dispense', dzAll:'Dispense all · {g} g', dzNone:'No dosing module connected', dzBusy:'Dispensing…', dzOk:'{g} g dispensed', dzFailed:'Failed — {e}', dzUncertain:'May have dispensed — check the cup', dzUncertainAsk:'{n} may already have dispensed. Dispense again?', dzMax:'Up to {n} modules can be connected at once', tDzOk:'{n}: {g} g dispensed', tDzFailed:'{n}: dispensing failed', tDzUncertain:'{n} may have dispensed — check the cup before trying again', tDzBean:'The shot will be saved with {b}', milkTempNow:'Milk now', milkStop:'Milk target', milkStopOff:'off', cellTemp:'Temp', milkStopCell:'Stop at',
+    thermo:'Thermometer', doser:'Bean doser', dzTitle:'Dispense beans', dzBeanTab:'Bean', dzBeans:'Beans', fwPubDesc:'What is published: ask GitHub which firmware is out for this machine. It only looks; installing is done from what the app carries, above.', fwPubCheck:'Check published firmware', fwPubChecking:'Checking\u2026', fwPubLatest:'Published: {v} ({c}).', fwPubCurrent:'The installed firmware is the published one or newer.', fwPubNewerThanApp:'It is newer than the firmware this app carries; update the Decaid app to be able to install it.', fwPubInApp:'The app carries it: install it with the update above.', fwPubNone:'No firmware is published for this machine.', fwPubIncomplete:'The check did not complete ({r}), so this says nothing about whether the machine is current.', fwPubRetry:'Try again after {t}.', fwPubFailed:'The check failed.', fwPubUnsupported:'This gateway cannot check published firmware (Decaid 0.9.5 or later can).', originAllow:'To keep using the name, add it on the tablet under Decaid Settings > Security > Allowed host names.', machineViaApp:'The gateway\u2019s security setting (extension management authorization) is on, so a skin cannot do this. Do it in the Decaid app\u2019s own settings on the tablet.', updWhyTitle:'Why:', updDiagCopy:'Copy diagnostics', updDiagCopied:'Diagnostics copied', updWhy_sigmeta:'The tablet could not read the signing details of the downloaded APK, so the check before installing stopped it. This is a known problem on Android 9 and 10 firmware (Decaid #1282). The APK itself is fine: download it from GitHub and install it over the app. There is no need to uninstall.', updWhy_signer:'The downloaded APK is signed differently from the installed app. An official update cannot be installed over an app you built yourself.', updWhy_broken:'The downloaded file could not be read as an APK. The download may be damaged; try again.', updWhy_download:'The download did not finish. Check the network and free space, then try again.', updWhy_check:'Checking GitHub for the update failed, possibly a rate limit. Try again in a while.', updWhy_other:'Installing failed unexpectedly. Copy the diagnostics and add them to a Decaid issue.', dzAllAsk:'Dispense {g} g from every module?', dzXTab:'XDOSING', dzPick:'Use', dzInUse:'In use', dzSlot:'Doser {n}', dzNoBean:'No bean', dzGo:'Dispense', dzDispense:'Dispense', dzAll:'Dispense all · {g} g', dzNone:'No dosing module connected', dzBusy:'Dispensing…', dzOk:'{g} g dispensed', dzFailed:'Failed — {e}', dzUncertain:'May have dispensed — check the cup', dzUncertainAsk:'{n} may already have dispensed. Dispense again?', dzMax:'Up to {n} modules can be connected at once', tDzOk:'{n}: {g} g dispensed', tDzFailed:'{n}: dispensing failed', tDzUncertain:'{n} may have dispensed — check the cup before trying again', tDzBean:'The shot will be saved with {b}', milkTempNow:'Milk now', milkStop:'Milk target', milkStopOff:'off', cellTemp:'Temp', milkStopCell:'Stop at',
     thermoNone:'no thermometer', tMilkReached:'Milk reached {v}° — steam stopped',
     connJoin:'Connect', connDrop:'Disconnect', connForget:'Forget',
     cnRecord:'list: {g}', cnUse:'Use', cnNotUsed:'not in use, {g} is', cnNoGrinder:'no grinder',
@@ -5194,7 +5202,7 @@ var I18N={
     vizGraph:'Visualizer 샷',
     catSkin:'스킨', skinHistory:'업데이트 내역', 
     pluginViaApp:'플러그인 설치, 켜기·끄기, 설정은 Decaid 앱 대시보드의 Plugins에서 할 수 있습니다.', skinViaApp:'스킨 업데이트는 Decaid 앱에서 설치합니다. 대시보드의 Web Interface 화면 오른쪽 위 메뉴에서 Check for updates를 누르세요.', skinOpenApp:'Decaid 앱 열기', autoUpdViaApp:'자동 업데이트는 Decaid 앱의 설정에서 켤 수 있습니다.', skinUpToDate:'스킨이 최신입니다.',
-    skinCheck:'업데이트 확인', skinChecking:'확인 중\u2026', skinUpdated:'업데이트했습니다 \u2014 새로고침하면 적용됩니다', skinThrottled:'Decaid가 확인하는 중입니다. 잠시 뒤에 다시 해 보세요.', originRefused:'이 페이지 주소에서 하는 변경은 Decaid가 받지 않습니다.', originName:'이 페이지는 {h}라는 이름 주소로 열려 있습니다. Decaid는 숫자 주소로 연 페이지에서만 변경을 받으므로 여기서 저장하면 실패합니다.', originOpenAt:'{u}로 여세요.', originOpenIp:'Decaid 앱에 나오는 태블릿의 IP 주소로 여세요.', appLocalApproval:'설치는 태블릿에서 직접 승인해야 합니다.', skinCheckFailed:'업데이트 확인 실패',
+    skinCheck:'업데이트 확인', skinChecking:'확인 중\u2026', skinUpdated:'업데이트했습니다 \u2014 새로고침하면 적용됩니다', skinThrottled:'Decaid가 확인하는 중입니다. 잠시 뒤에 다시 해 보세요.', originRefused:'이 페이지 주소에서 하는 변경은 Decaid가 받지 않습니다.', originName:'이 페이지는 {h}라는 이름 주소로 열려 있습니다. Decaid는 허용하지 않은 이름 주소로 연 페이지의 요청을 거절합니다(0.9.5부터는 모든 요청, 그 전에는 저장).', originOpenAt:'{u}로 여세요.', originOpenIp:'Decaid 앱에 나오는 태블릿의 IP 주소로 여세요.', appLocalApproval:'Decaid에 앱 설치 권한이 아직 없습니다. 태블릿의 설정 › 앱 › 특별한 앱 액세스 › 알 수 없는 앱 설치 › Decaid에서 허용한 뒤 다시 누르거나, 권한을 직접 묻는 Decaid 앱 자체 설정에서 업데이트하세요.', skinCheckFailed:'업데이트 확인 실패',
     skinNewer:'v{v}를 사용할 수 있습니다.', skinNewsFail:'업데이트 내역을 불러오지 못했습니다.',
     skinInstalledTag:'사용 중', skinAll:'전체 릴리스',
     skinStale:'v{v}가 설치되었지만 이 화면은 아직 v{r}입니다. 새로고침하면 적용됩니다.', skinReload:'새로고침', reloadBusy:'머신 동작이 끝난 뒤 새로고침하세요.',
@@ -5389,7 +5397,7 @@ var I18N={
     connFind:'다시 찾기', connStUp:'연결됨', connStWorking:'처리 중', connStConnecting:'연결 중', connRetrying:'다시 찾는 중\u2026',
     connStSeen:'찾음', connStAway:'기억됨, 범위 밖',
     connViaPlugin:'플러그인', connOwned:'머신이 가진 기기',
-    thermo:'온도계', doser:'원두 계량기', dzTitle:'원두 배출', dzBeanTab:'원두', dzBeans:'원두 목록', dzAllAsk:'모든 모듈에서 총 {g} g을 배출할까요?', dzXTab:'XDOSING', dzPick:'선택', dzInUse:'사용 중', dzSlot:'도징 {n}', dzNoBean:'원두 없음', dzGo:'원두 배출', dzDispense:'배출', dzAll:'모두 배출 · {g} g', dzNone:'연결된 계량 모듈이 없습니다', dzBusy:'배출 중…', dzOk:'{g} g 배출함', dzFailed:'실패 — {e}', dzUncertain:'배출됐을 수 있음 — 컵을 확인하세요', dzUncertainAsk:'{n}이(가) 이미 배출했을 수 있습니다. 다시 배출할까요?', dzMax:'모듈은 한 번에 {n}개까지 연결됩니다', tDzOk:'{n}: {g} g 배출', tDzFailed:'{n}: 배출 실패', tDzUncertain:'{n}: 배출됐을 수 있습니다 — 다시 하기 전에 컵을 확인하세요', tDzBean:'샷은 {b}(으)로 저장됩니다', milkTempNow:'우유 온도', milkStop:'우유 목표', milkStopOff:'끔', cellTemp:'온도', milkStopCell:'정지',
+    thermo:'온도계', doser:'원두 계량기', dzTitle:'원두 배출', dzBeanTab:'원두', dzBeans:'원두 목록', fwPubDesc:'게시된 펌웨어: 이 머신용으로 나온 최신 펌웨어를 GitHub에서 확인합니다. 확인만 하고, 설치는 위에서 앱에 포함된 펌웨어로 합니다.', fwPubCheck:'게시된 펌웨어 확인', fwPubChecking:'확인 중\u2026', fwPubLatest:'게시된 최신: {v} ({c}).', fwPubCurrent:'설치된 펌웨어가 게시된 최신과 같거나 더 새롭습니다.', fwPubNewerThanApp:'앱에 포함된 펌웨어보다 새 버전입니다. Decaid 앱을 업데이트하면 설치할 수 있습니다.', fwPubInApp:'앱에 포함돼 있으니 위의 업데이트로 설치할 수 있습니다.', fwPubNone:'이 머신용으로 게시된 펌웨어가 없습니다.', fwPubIncomplete:'확인을 끝내지 못했습니다({r}). 그래서 머신이 최신인지는 알 수 없습니다.', fwPubRetry:'{t} 이후에 다시 시도하세요.', fwPubFailed:'확인에 실패했습니다.', fwPubUnsupported:'이 게이트웨이는 게시된 펌웨어 확인을 지원하지 않습니다(Decaid 0.9.5 이상에서 가능).', originAllow:'이름을 계속 쓰려면 태블릿의 Decaid 설정 › 보안 › 허용 호스트 이름에 추가하세요.', machineViaApp:'게이트웨이 보안 설정(확장 관리 인증)이 켜져 있어 스킨에서는 이 작업을 할 수 없습니다. 태블릿의 Decaid 앱 설정에서 하세요.', updWhyTitle:'원인:', updDiagCopy:'진단 정보 복사', updDiagCopied:'진단 정보를 복사했습니다', updWhy_sigmeta:'받은 APK의 서명 정보를 이 태블릿이 읽지 못해 설치 전 검사에서 막혔습니다. Android 9·10 펌웨어에서 알려진 문제입니다(Decaid #1282). APK 자체는 정상이니 GitHub에서 받아 덮어쓰기로 설치하세요. 앱을 지울 필요는 없습니다.', updWhy_signer:'받은 APK의 서명이 설치된 앱과 다릅니다. 직접 빌드한 앱 위에는 공식 업데이트를 설치할 수 없습니다.', updWhy_broken:'받은 파일을 APK로 읽을 수 없습니다. 다운로드가 손상됐을 수 있으니 다시 시도하세요.', updWhy_download:'다운로드가 끝까지 되지 않았습니다. 네트워크와 저장 공간을 확인하고 다시 시도하세요.', updWhy_check:'업데이트 확인(GitHub)에 실패했습니다. 요청 제한일 수 있으니 잠시 뒤 다시 시도하세요.', updWhy_other:'설치 단계에서 예기치 않은 오류가 났습니다. 진단 정보를 복사해 Decaid 이슈에 붙여 주세요.', dzAllAsk:'모든 모듈에서 총 {g} g을 배출할까요?', dzXTab:'XDOSING', dzPick:'선택', dzInUse:'사용 중', dzSlot:'도징 {n}', dzNoBean:'원두 없음', dzGo:'원두 배출', dzDispense:'배출', dzAll:'모두 배출 · {g} g', dzNone:'연결된 계량 모듈이 없습니다', dzBusy:'배출 중…', dzOk:'{g} g 배출함', dzFailed:'실패 — {e}', dzUncertain:'배출됐을 수 있음 — 컵을 확인하세요', dzUncertainAsk:'{n}이(가) 이미 배출했을 수 있습니다. 다시 배출할까요?', dzMax:'모듈은 한 번에 {n}개까지 연결됩니다', tDzOk:'{n}: {g} g 배출', tDzFailed:'{n}: 배출 실패', tDzUncertain:'{n}: 배출됐을 수 있습니다 — 다시 하기 전에 컵을 확인하세요', tDzBean:'샷은 {b}(으)로 저장됩니다', milkTempNow:'우유 온도', milkStop:'우유 목표', milkStopOff:'끔', cellTemp:'온도', milkStopCell:'정지',
     thermoNone:'온도계 없음', tMilkReached:'우유 {v}° 도달 — 스팀을 멈췄습니다',
     connJoin:'연결', connDrop:'해제', connForget:'잊기',
     cnRecord:'목록: {g}', cnUse:'사용', cnNotUsed:'사용 안 함 · 지금 {g} 사용 중', cnNoGrinder:'그라인더 없음',
@@ -5970,6 +5978,7 @@ function forgetDosingReading(){
   if(typeof renderMilkRow==='function') renderMilkRow();
   if(typeof syncConnDosing==='function') syncConnDosing(); }
 function initWebSockets(){
+  checkOriginReach();
   openWs('machine','/ws/v1/machine/snapshot',function(s){
     // The socket can deliver a burst of frames at once. Spacing samples by
     // the machine's own timestamp keeps the trace evenly paced when it does.
@@ -8497,11 +8506,21 @@ function connectDevice(id,body,ms,opts){
     function(e){ delete _connInFlight[id]; if(opts.late!==false) _connLate[id]=Date.now(); throw e; });
   _connInFlight[id]=done;
   return done; }
+// Decaid 0.9.5 moved the scan to POST and keeps the GET only for older
+// clients; a gateway from before that answers the POST 404 or 405, and from
+// then on it is asked by GET.
+var _scanGetOnly=false;
+function scanDevices(){
+  var q='/api/v1/devices/scan?connect=false';
+  if(_scanGetOnly) return api('GET',q,null,60000);
+  return api('POST',q,null,60000).catch(function(e){
+    if(e&&(e.status===404||e.status===405)){ _scanGetOnly=true; return api('GET',q,null,60000); }
+    throw e; }); }
 function connRetry(id,body,ms,first){
   _connRetry[id]=true; toast(t('connRetrying'));
   if(connOpen()) renderConnModal();
   scanBegin();
-  return api('GET','/api/v1/devices/scan?connect=false',null,60000).then(function(list){
+  return scanDevices().then(function(list){
       scanEnd();
       if(Array.isArray(list)) state.devices=list;
       var st=connDevState(list,id);
@@ -8899,7 +8918,7 @@ function connScan(){
   if(connLocked()) return;
   _dosingScanning=true; scanBegin(); renderConnModal(); syncConnDosing();
   var before=(state.devices||[]).slice();
-  return api('GET','/api/v1/devices/scan?connect=false',null,60000)
+  return scanDevices()
     .then(function(list){ if(Array.isArray(list)) state.devices=list;
       toast(connScanSays(before,state.devices||[]),'ok'); },
       function(e){ toast(t('dosingScanFailed')+' '+apiErrorText(e),'err'); })
@@ -11138,7 +11157,7 @@ function dosingScan(){
   if(_dosingScanning||state.shotRunning) return Promise.resolve();
   _dosingScanning=true; scanBegin(); renderDosingRow(); syncConnDosing();
   var before=scaleDevices().length;
-  return api('GET','/api/v1/devices/scan?connect=false',null,60000)
+  return scanDevices()
     .then(function(list){
       if(Array.isArray(list)) state.devices=list;
       var found=scaleDevices().length;
@@ -11428,7 +11447,7 @@ function mcalWrite(next){
   return api('POST','/api/v1/machine/calibration',{flowMultiplier:next}).then(function(){
     _mcal.cur=next; _mcal.next=null;
     toast(t('mcalSaved'),'ok'); return loadMachineCal(); })
-    .catch(function(e){ toast(t('saveFailed')+' '+apiErrorText(e),'err'); }); }
+    .catch(function(e){ toast(needsApp(e)?t('machineViaApp'):t('saveFailed')+' '+apiErrorText(e),'err'); }); }
 // ── Firmware ────────────────────────────────────────────────────────
 // Ported from insight/streamline.js so the three skins behave alike: a firmware
 // flash is not something to get subtly different on one of them.
@@ -11488,7 +11507,7 @@ function consumeFirmwareStream(res,onProgress){
       return pump(); }); }
   return pump(); }
 function fwHttpError(status){
-  var m={400:t('fwErrBody'),404:t('fwErrUnknown'),408:t('fwErrBody'),409:t('fwErrBusy'),
+  var m={400:t('fwErrBody'),401:t('machineViaApp'),403:t('machineViaApp'),404:t('fwErrUnknown'),408:t('fwErrBody'),409:t('fwErrBusy'),
          413:t('fwErrBody'),422:t('fwErrInvalid'),503:t('fwErrNoMachine')};
   return new Error(m[status]||(t('fwFailed')+' ('+status+')')); }
 // Flash a bundled catalog artifact. `force` bypasses only the version-newer
@@ -11631,6 +11650,7 @@ function loadFirmware(){ var box=document.getElementById('fwBox'); if(!box) retu
         +escapeHtml(t('updateFirmware'))+'</button></div>'; }
     if(note) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(note)+'</div>';
     if(s.releaseNotes) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(String(s.releaseNotes).slice(0,400))+'</div>';
+    h+='<div class="fw-pub" id="fwPub">'+fwPubHtml()+'</div>';
     h+='<div id="fwProgress" class="fw-prog" style="display:none"></div>';
     // manual file upload: the developer/recovery path the other skins also offer
     h+='<div class="set-desc" style="margin-top:18px">'+escapeHtml(t('fwManual'))+'</div>';
@@ -11644,6 +11664,42 @@ function loadFirmware(){ var box=document.getElementById('fwBox'); if(!box) retu
     // is when a flash has gone wrong and the page is not showing progress.
     h+='<button class="m-btn stop" id="fwCancel" style="margin-top:18px" onclick="fwCancel()">'+escapeHtml(t('fwCancelBtn'))+'</button>';
     box.innerHTML=h; fwPaintProgress(); fwSetButtons(); }); }
+// Decaid 0.9.5 can look up what firmware is published for a stream, without
+// reading the machine, downloading or installing anything. It is asked only
+// when pressed, since every check spends the shared GitHub allowance, and an
+// answer that is not complete is never shown as being current.
+var _fwPub=null, _fwPubBusy=false;
+function fwFamily(){ return /bengle/i.test(String(machineInfo.model||''))?'bengle':'de1'; }
+function fwCheckPublished(){
+  if(_fwPubBusy) return Promise.resolve();
+  _fwPubBusy=true; fwPubPaint();
+  return api('POST','/api/v1/machine/firmware/check',{machineFamily:fwFamily(),channel:'stable'},20000)
+    .then(function(r){ _fwPub={res:r}; },
+      function(e){ _fwPub=(e&&(e.status===404||e.status===405))?{unsupported:true}:{error:apiErrorText(e)}; })
+    .then(function(){ _fwPubBusy=false; fwPubPaint(); }); }
+function fwPubPaint(){ var el=document.getElementById('fwPub'); if(el) el.innerHTML=fwPubHtml(); }
+function fwPubVerdict(r){
+  var pub=parseInt(r.candidate&&r.candidate.releaseVersion,10), s=_fwSummary||{};
+  if(!(pub>0)) return '';
+  if(s.installedBuild!=null&&s.installedBuild>=pub) return t('fwPubCurrent');
+  if(s.latestBuild!=null&&pub>s.latestBuild) return t('fwPubNewerThanApp');
+  return t('fwPubInApp'); }
+function fwPubHtml(){
+  var btn='<button class="m-btn tinted" onclick="fwCheckPublished()"'+(_fwPubBusy?' disabled':'')+'>'
+    +escapeHtml(_fwPubBusy?t('fwPubChecking'):t('fwPubCheck'))+'</button>';
+  var p=_fwPub, msg='';
+  if(p&&p.unsupported) msg=t('fwPubUnsupported');
+  else if(p&&p.error) msg=t('fwPubFailed')+' '+p.error;
+  else if(p&&p.res){ var r=p.res;
+    if(r.status==='available'&&r.candidate){
+      msg=t('fwPubLatest').replace('{v}',String(r.candidate.releaseVersion||'')).replace('{c}',String(r.candidate.channel||'stable'))
+        +' '+fwPubVerdict(r); }
+    else if(r.status==='none_published') msg=t('fwPubNone');
+    else { msg=t('fwPubIncomplete').replace('{r}',String(r.reason||r.status||''));
+      if(r.retryAt) msg+=' '+t('fwPubRetry').replace('{t}',new Date(r.retryAt).toLocaleTimeString()); } }
+  return '<div class="set-desc" style="margin-top:18px">'+escapeHtml(t('fwPubDesc'))+'</div>'
+    +'<div style="display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap">'+btn+'</div>'
+    +(msg?'<div class="set-desc" style="margin-top:8px">'+escapeHtml(msg)+'</div>':''); }
 function fwModelName(m){ return m==='DE1Plus'?'DE1+':(m||'—'); }
 function fwApplyClick(){
   var s=_fwSummary; if(!s||!s.artifactId){ toast(t('fwNoArtifact'),'err'); return; }
@@ -11656,7 +11712,63 @@ function fwApplyClick(){
 // current without polling; the REST read is only the fallback for a socket that
 // never came up.
 var appUpdate=null, _appFetched=false;
-function onAppUpdate(s){ if(!s||!s.phase) return; appUpdate=s; renderAppUpdate(); }
+function onAppUpdate(s){ if(!s||!s.phase) return; appUpdate=s; if(s.phase!=='error') _updWhy=null; renderAppUpdate(); }
+// The update state says only that the install failed. Why is in the gateway's
+// own log (0.9.4 and later write the APK check's reason and what was
+// downloaded), which the log route serves to the device's own pages, so a
+// failed update reads it once and says what it found.
+var _updWhy=null, UPD_LOG_KB=256;
+var UPD_ANY=/APK validation rejected|APK download failed|Error downloading update|App update download failed|App update installation failed|Failed to install APK|Error checking for updates|Update check before install failed/i;
+var UPD_RULES=[
+  {k:'sigmeta',re:/APK validation rejected: .*signing certificate metadata/i},
+  {k:'signer',re:/APK validation rejected: .*(signer does not match|multiple signers|signer metadata is ambiguous|has no signing certificates)/i},
+  {k:'broken',re:/APK validation rejected: .*(archive parser returned no package metadata|file is empty|missing or not a regular file|package identity)/i},
+  {k:'other',re:/APK validation rejected:/i},
+  {k:'download',re:/APK download failed|Error downloading update|App update download failed/i},
+  {k:'check',re:/Error checking for updates|Update check before install failed/i},
+  {k:'other',re:/Failed to install APK|App update installation failed/i}];
+function updLogTime(line){ var m=/^\[[^\]]*\] (\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)/.exec(line); return m?Date.parse(m[1]+'T'+m[2]):null; }
+function updLogStrip(line){ return String(line).replace(/^\[[^\]]*\] /,'').replace(/(\d\d:\d\d:\d\d)\.\d+/,'$1'); }
+function updLogMsg(line){ var i=line.indexOf(' - '); return i>=0?line.slice(i+3):line; }
+// The log is newest first. The newest failure line marks the attempt, and only
+// lines within a few seconds of it belong to that attempt.
+function updateLogReason(text){
+  var lines=String(text||'').split(/\r?\n/), at=-1;
+  for(var i=0;i<lines.length;i++){ if(UPD_ANY.test(lines[i])){ at=i; break; } }
+  if(at<0) return null;
+  var t0=updLogTime(lines[at]), win=[];
+  for(var j=at;j<lines.length&&win.length<40;j++){
+    var tj=updLogTime(lines[j]);
+    if(tj!=null&&t0!=null&&Math.abs(t0-tj)>10000) break;
+    win.push(lines[j]); }
+  var kind='other', line=lines[at];
+  outer: for(var r=0;r<UPD_RULES.length;r++){
+    for(var w=0;w<win.length;w++){ if(UPD_RULES[r].re.test(win[w])){ kind=UPD_RULES[r].k; line=win[w]; break outer; } } }
+  var size='';
+  for(var x=at;x<lines.length&&x<at+60;x++){
+    if(/Downloaded update: bytes=|APK download failed: receivedBytes=/.test(lines[x])){ size=updLogStrip(lines[x]); break; } }
+  return {kind:kind,line:updLogStrip(line),size:size}; }
+function loadUpdWhy(){
+  if(_updWhy) return;
+  var st=_updWhy={res:null,loading:true};
+  fetch(GATEWAY.http+'/api/v1/logs?kb='+UPD_LOG_KB,{cache:'no-store'})
+    .then(function(r){ return r.ok?r.text():''; })
+    .then(function(txt){ st.res=updateLogReason(txt); },function(){})
+    .then(function(){ st.loading=false; if(_updWhy===st) renderAppUpdate(); }); }
+function updWhyHtml(){
+  var w=_updWhy&&_updWhy.res; if(!w) return '';
+  return '<div class="app-why"><div class="set-desc"><b>'+escapeHtml(t('updWhyTitle'))+'</b> '+escapeHtml(t('updWhy_'+w.kind))+'</div>'
+    +'<code>'+escapeHtml(updLogMsg(w.line))+'</code>'
+    +(w.size?'<code>'+escapeHtml(updLogMsg(w.size))+'</code>':'')
+    +'<button class="m-btn" onclick="copyUpdateDiag(_updWhy&&_updWhy.res)">'+escapeHtml(t('updDiagCopy'))+'</button></div>'; }
+function copyUpdateDiag(w){
+  if(!w) return;
+  var s=appUpdate||{};
+  copyPhoneUrl(['Decaid app update failed',
+    'installed: '+(s.currentVersion||'?')+'  available: '+(s.latestVersion||'?'),
+    'skin: '+SKIN_ID+' '+(skinRunningVer||''),
+    'browser: '+navigator.userAgent,
+    w.line, w.size].filter(Boolean).join('\n'),'updDiagCopied'); }
 function fetchAppUpdate(){ if(_appFetched) return; _appFetched=true;
   api('GET','/api/v1/update').then(onAppUpdate).catch(function(){ _appFetched=false; }); }
 function appSend(cmd){ var ws=sockets.update;
@@ -11690,7 +11802,7 @@ function renderAppUpdate(){ var box=document.getElementById('appBox'); if(!box) 
   var h='<div class="sp-info-grid">'+infoCell(t('installed'),s.currentVersion||'—')
     +infoCell(t('available'),s.latestVersion||'—')+'</div>';
   var note='';
-  if(ph==='error') note=s.error||t('appFailed');
+  if(ph==='error'){ note=s.error||t('appFailed'); loadUpdWhy(); }
   else if(ph==='checking') note=t('appChecking');
   else if(ph==='downloading') note=t('appDownloading')+(s.progress!=null?' '+Math.round(s.progress*100)+'%':'');
   else if(ph==='installing') note=t('appInstalling');
@@ -11701,6 +11813,7 @@ function renderAppUpdate(){ var box=document.getElementById('appBox'); if(!box) 
     +'<button class="m-btn primary" id="appAct" onclick="appInstall()"'+((can&&!busy)?'':' disabled')+'>'+escapeHtml(label)+'</button>'
     +'<button class="m-btn tinted" id="appChk" onclick="appCheck()"'+(busy?' disabled':'')+'>'+escapeHtml(t('appCheck'))+'</button></div>';
   if(note) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(note)+'</div>';
+  if(ph==='error') h+=updWhyHtml();
   if(can&&!s.installable) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(t('appManual'))+'</div>';
   if(ph==='downloading'&&s.progress!=null){
     h+='<div class="fw-prog"><div class="fw-prog-track"><div class="fw-prog-fill" style="width:'+Math.round(s.progress*100)+'%"></div></div></div>'; }
@@ -12200,7 +12313,7 @@ function syncPluginsIntro(){
 // same refusal.
 function originRefused(e,h){
   if(!e) return false;
-  if(e.status===403) return /not allowed from this browser origin/i.test(String(e.detail||e.message||''));
+  if(e.status===403) return /not allowed from this browser origin|from this browser origin|on the device address|only answers its IP address|started by another site/i.test(String(e.detail||e.message||''));
   if(h===undefined) h=location.hostname;
   return !e.status&&e.name!=='AbortError'&&!hostIsNumeric(h); }
 function needsApp(e){ if(originRefused(e)) return false;
@@ -12215,6 +12328,19 @@ function mgmtRefusalText(e,fallback){
 // number; opened by a name, every save here would fail without a word.
 function hostIsNumeric(h){ h=String(h||'');
   return isLocalHost(h)||/^\d{1,3}(\.\d{1,3}){3}$/.test(h)||h.indexOf(':')>=0; }
+// From 0.9.5 the gateway refuses every request from a page opened by a name
+// it has not been told to allow, so nothing on the page works, not only
+// saving. Asked once at start, and only for a page opened by a name.
+function checkOriginReach(h){
+  if(h===undefined) h=location.hostname;
+  var b=document.getElementById('originBanner');
+  if(hostIsNumeric(h)){ if(b) b.hidden=true; return Promise.resolve(); }
+  return api('GET','/api/v1/manifest',null,5000).then(function(){ if(b) b.hidden=true; },
+    function(e){ if(e&&e.name==='AbortError') return;
+      if(e&&e.status&&e.status!==403) return;
+      if(!b) return;
+      b.textContent=t('originName').replace('{h}',h)+' '+t('originAllow')+' '+originHowText();
+      b.hidden=false; }); }
 function originNoticeHtml(h){
   if(h===undefined) h=location.hostname;
   if(hostIsNumeric(h)) return '';

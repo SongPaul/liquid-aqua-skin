@@ -30,6 +30,14 @@ with an empty 200 and lists what it held back under the results, so a run
 leaves the machine as it found it. A case that wants to assert a request was
 made should check what the skin would send, not send it.
 
+**Decaid 0.9.5 and later.** Such a gateway answers browsers only from the
+device's own origins (the port of the skin it serves, the API port and the docs
+port), so a page on the runner's own port boots with nothing. When the gateway
+refuses the runner's origin, the runner sets the gateway's skin folder
+(`webUiPath`) to this repository for the run, loads the suites from the
+gateway's skin port and sets the folder back when it finishes. That setting is
+the one thing a run changes on the gateway; run it against a simulated gateway.
+
 ## Writing a case
 
 ```js

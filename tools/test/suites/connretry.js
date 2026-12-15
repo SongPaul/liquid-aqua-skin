@@ -25,7 +25,7 @@ function crWorld(o, run) {
       var f = CR.connect.shift();
       return f ? f(b) : Promise.resolve({});
     }
-    if (m === 'GET' && p.indexOf('/api/v1/devices/scan') === 0) {
+    if ((m === 'POST' || m === 'GET') && p.indexOf('/api/v1/devices/scan') === 0) {
       CR.scans++;
       if (CR.scanList) CR.devices = CR.scanList;
       return Promise.resolve(JSON.parse(JSON.stringify(CR.devices)));
