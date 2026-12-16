@@ -4907,7 +4907,7 @@ var I18N={
     connScanFound:'Found {list}', connScanItem:'{k} \u00d7{n}', connScanNone:'No new devices found', connDevice:'Device',
     dosingScanFailed:'The search failed:',
     dosingScale:'Dosing scale', dosingScaleDesc:'A second scale to weigh the dose on. It is held open for this skin only, is never used to weigh a shot, and is let go when the app closes.',
-    connTapHint:'What is connected — tap to change', dosingPicked:'Using \u201c{n}\u201d as the dosing scale', dosingNone:'None', dosingHeldShort:'connected', dosingAway:'Chosen scale (out of range)',
+    connTapHint:'What is connected — tap to change', dosingPicked:'Using \u201c{n}\u201d as the dosing scale', dosingPluginDevice:'\u201c{n}\u201d belongs to an installed plugin, not a scale. It was let go as the dosing scale so the plugin can connect it.', dosingNone:'None', dosingHeldShort:'connected', dosingAway:'Chosen scale (out of range)',
     dosingReading:'Dosing reading',
     dosingTareHint:'The \u2696 beside the dose on the main screen zeroes it too, without coming in here.', dosingWaiting:'Waiting for the scale', dosingWaitBrew:'Waiting for the machine and brewing scale first', dosingTare:'Zero',
     dosingHeld:'Dosing scale connected', dosingHoldFailed:'Could not hold the dosing scale',
@@ -5416,7 +5416,7 @@ var I18N={
     connScanFound:'{list}를 찾았습니다', connScanItem:'{k} {n}대', connScanNone:'새로 찾은 기기가 없습니다', connDevice:'기기',
     dosingScanFailed:'찾기에 실패했습니다:',
     dosingScale:'도징 저울', dosingScaleDesc:'도징 무게를 재는 두 번째 저울입니다. 이 스킨을 위해서만 잡아 두며, 추출 계량에는 쓰이지 않고 앱을 닫으면 놓습니다.',
-    connTapHint:'연결 상태 — 누르면 변경', dosingPicked:'“{n}” 을 도징 저울로 잡았습니다', dosingNone:'없음', dosingHeldShort:'연결됨', dosingAway:'선택한 저울 (범위 밖)',
+    connTapHint:'연결 상태 — 누르면 변경', dosingPicked:'“{n}” 을 도징 저울로 잡았습니다', dosingPluginDevice:'“{n}” 은 저울이 아니라 설치된 플러그인의 장치입니다. 플러그인이 연결할 수 있게 도징 저울에서 놓았습니다.', dosingNone:'없음', dosingHeldShort:'연결됨', dosingAway:'선택한 저울 (범위 밖)',
     dosingReading:'도징 측정값',
     dosingTareHint:'메인 화면 도스 옆의 ⚖ 를 눌러도 영점이 잡힙니다. 여기까지 들어오지 않아도 됩니다.', dosingWaiting:'저울을 기다리는 중', dosingWaitBrew:'머신과 추출 저울 연결을 먼저 기다리는 중', dosingTare:'영점',
     dosingHeld:'도징 저울을 연결했습니다', dosingHoldFailed:'도징 저울을 잡지 못했습니다',
@@ -7828,7 +7828,40 @@ function dosingId(){
   if(prefs.dosingScaleId) return prefs.dosingScaleId;
   var held=scaleDevices().filter(function(d){ return d.connectionRole==='auxiliary'; })[0];
   return held?held.id:''; }
-function scaleDevices(){ return (state.devices||[]).filter(function(d){ return d.type==='scale'; }); }
+// The native Bookoo scale driver takes any name with "bookoo" in it, so an
+// MT80 ("BOOKOO MT80 ...") turns up as a scale whenever its plugin did not
+// claim it first. A name an installed plugin claims is that plugin's device.
+var _pluginBleNames=[], _pluginScaleLetGo={};
+function pluginBleNamesFrom(list){
+  var out=[];
+  (Array.isArray(list)?list:[]).forEach(function(p){
+    ((p&&p.drivers)||[]).forEach(function(d){
+      var n=d&&d.ble&&d.ble.match&&d.ble.match.name;
+      if(!n||typeof n!=='object') return;
+      ['exact','prefix','contains'].forEach(function(k){
+        if(typeof n[k]==='string'&&n[k]) out.push({how:k,value:n[k].toLowerCase()}); }); }); });
+  return out; }
+function pluginClaimsName(name){
+  var s=String(name||'').toLowerCase(); if(!s) return false;
+  return _pluginBleNames.some(function(m){
+    return m.how==='exact'?s===m.value:m.how==='prefix'?s.indexOf(m.value)===0:s.indexOf(m.value)>=0; }); }
+function pluginOwnedScale(d){
+  return !!d&&d.type==='scale'&&String(d.id||'').indexOf('plugin:')!==0&&pluginClaimsName(d.name); }
+// Held here or chosen here, it is let go and forgotten once, so the gateway
+// does not reconnect it as a scale on its next start.
+function letGoPluginOwnedScales(){
+  (state.devices||[]).forEach(function(d){
+    if(!pluginOwnedScale(d)) return;
+    var chosen=prefs.dosingScaleId===d.id, held=d.connectionRole==='auxiliary';
+    if(!chosen&&!held) return;
+    if(chosen){ prefs.dosingScaleId=''; savePrefs();
+      closeWs('dosing'); state.dosingConnected=false; state.dosingWeight=null; }
+    if(_pluginScaleLetGo[d.id]) return;
+    _pluginScaleLetGo[d.id]=true;
+    toast(t('dosingPluginDevice').replace('{n}',d.name||d.id),'err');
+    api('PUT','/api/v1/devices/disconnect',{deviceId:d.id}).catch(function(){})
+      .then(function(){ return api('PUT','/api/v1/devices/forget',{deviceId:d.id}).catch(function(){}); }); }); }
+function scaleDevices(){ return (state.devices||[]).filter(function(d){ return d.type==='scale'&&!pluginOwnedScale(d); }); }
 function deviceById(id){ var f=(state.devices||[]).filter(function(d){ return d.id===id; }); return f[0]||null; }
 // The scale the shot is weighed on cannot also be held as the dosing scale.
 // A gateway that predates connection roles reports none at all, and a connected
@@ -7918,6 +7951,7 @@ function releaseDosingScale(id){
 // Called whenever the device list changes: take the hold when the chosen scale
 // turns up, and let the socket follow it.
 function syncDosing(){
+  letGoPluginOwnedScales();
   renderDosingRow(); syncConnDosing();
   if(!dosingSupported()) return;
   var id=dosingId(); if(!id) return;
@@ -7932,7 +7966,7 @@ function syncDosing(){
 function dosingMaybeHold(){
   if(!dosingSupported()||state.shotRunning) return;
   var id=dosingId(), d=id?deviceById(id):null;
-  if(!d||d.connectionRole==='auxiliary'||d.connectionRole==='primary') return;
+  if(!d||pluginOwnedScale(d)||d.connectionRole==='auxiliary'||d.connectionRole==='primary') return;
   if(!connStagesSettled()) return;
   if(Date.now()-_dosingHoldAt<8000) return;
   _dosingHoldAt=Date.now();
@@ -8381,6 +8415,7 @@ function thermoPluginsFrom(list){
     return p&&p.id!==DOSER_PLUGIN&&p.loaded!==false&&(p.drivers||[]).some(function(d){ return d&&d.type==='sensor'; }); })
     .map(function(p){ return p.id; }); }
 function setPluginDevices(list){
+  _pluginBleNames=pluginBleNamesFrom(list);
   setThermoPlugins(thermoPluginsFrom(list));
   setDoserOn(doserOnFrom(list)); }
 function setThermoPlugins(ids){
