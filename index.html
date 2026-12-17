@@ -2438,6 +2438,48 @@ body.night .ep-grid .gname{color:var(--ink)}
 /* a question can be asked from inside any dialog, the keypad's included */
 #laConfirmOverlay{z-index:280}
 .lc-modal{width:440px}
+#fcalOverlay{z-index:240}
+.fcal-modal .modal-head{gap:10px}
+.fcal-modal .modal-title{flex:1}
+.fcal-tag{font-size:12px;font-weight:600;color:var(--la-accent);background:var(--la-accent-soft);padding:4px 10px;border-radius:100px;white-space:nowrap}
+.fcal{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;min-height:0}
+.fcal-list{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow-y:auto;padding-right:4px}
+.fcal-list-h{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0 4px}
+.fcal-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;padding:9px 11px;border-radius:12px;border:1px solid var(--edge);background:var(--sheet);color:var(--ink);font:inherit;cursor:pointer}
+.fcal-row.on{border-color:var(--la-accent);background:var(--la-accent-soft)}
+.fcal-row .d{font-size:13px;font-weight:600}
+.fcal-row .y{grid-column:1;font-size:12px;color:var(--ink-soft)}
+.fcal-row .m{grid-column:2;grid-row:1/3;align-self:center;font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.fcal-main{min-width:0;display:flex;flex-direction:column;gap:10px}
+.fcal-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.fcal-title{font-size:20px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.fcal-sub{font-size:13px;color:var(--ink-soft);margin-top:2px}
+.fcal-vals{display:flex;gap:18px;text-align:right}
+.fcal-vals small{display:block;font-size:12px;color:var(--ink-soft)}
+.fcal-vals b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fcal-chart{position:relative;height:260px;background:var(--sheet);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.fcal-chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.fcal-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-soft)}
+.fcal-legend span::before{content:'';display:inline-block;width:16px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.fcal-legend .lf::before{border-color:#38a8de}
+.fcal-legend .lw::before{border-color:#8b5e34}
+.fcal-legend .lo::before{border-top:2px dashed rgba(128,128,140,.8)}
+.fcal-legend .lz::before{height:10px;border:0;background:rgba(56,168,222,.18)}
+.fcal-pred{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);padding:8px 12px;border-radius:12px;background:var(--la-accent-soft)}
+.fcal-pred b{font-variant-numeric:tabular-nums}
+.fcal-pred em{font-style:normal;font-size:12px;color:var(--ink-soft)}
+.fcal-mult{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fcal-mult .k{font-size:15px;font-weight:600;color:var(--ink)}
+.fcal-big{font:inherit;font-size:30px;font-weight:700;color:var(--la-accent);background:none;border:0;padding:0;cursor:pointer;font-variant-numeric:tabular-nums}
+.fcal-pct{font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.fcal-reset{margin-left:auto}
+.fcal-slider input[type=range]{flex:1}
+.fcal-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);padding:0 54px;margin-top:-6px;font-variant-numeric:tabular-nums}
+.fcal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding-top:12px}
+.fcal-foot span{font-size:13px;color:var(--ink-soft);line-height:1.45}
+.fcal-entry{display:flex;align-items:center;gap:10px;margin:10px 0 4px;font-size:12px;color:var(--ink-soft)}
+.fcal-entry b{font-variant-numeric:tabular-nums}
+@media (max-width:760px){ .fcal{grid-template-columns:1fr} .fcal-list{flex-direction:row;overflow-x:auto;max-height:none} .fcal-row{min-width:150px} .fcal-head{flex-direction:column} .fcal-vals{text-align:left} }
 .lc-body{font-size:15px;font-weight:500;line-height:1.55;color:var(--ink-soft);white-space:pre-line;overflow-wrap:anywhere}
 .lc-body:empty{display:none}
 .pl-ov{position:fixed;inset:0;z-index:265;background:rgba(30,27,58,.55);display:flex;align-items:center;justify-content:center}
@@ -4558,6 +4600,12 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
 
 <!-- The skin's own yes-or-no. The browser's confirm() ignores the night
      theme, the language and the type size, and a screenshot cannot see it. -->
+<div class="overlay" id="fcalOverlay" onclick="if(event.target===this)closeFlowCal()">
+  <div class="modal wide fcal-modal" role="dialog" aria-modal="true" aria-labelledby="fcalTitle">
+    <div class="modal-head"><div class="modal-title" id="fcalTitle" data-i18n="fcalTitle">Flow calibrator</div><span id="fcalTag"></span><button class="modal-close" onclick="closeFlowCal()">&times;</button></div>
+    <div class="modal-body" id="fcalBody"></div>
+  </div>
+</div>
 <div class="overlay" id="laConfirmOverlay" onclick="if(event.target===this)dismissOverlay(this)">
   <div class="modal lc-modal" role="alertdialog" aria-modal="true" aria-labelledby="lcTitle" aria-describedby="lcBody">
     <div class="modal-head"><div class="modal-title" id="lcTitle"></div><button class="modal-close" onclick="lcChoose(false)">×</button></div>
@@ -5017,6 +5065,7 @@ var I18N={
     wfStage_espresso:'Espresso', wfStage_water:'Hot water', wfStage_steam:'Steam',
     wfSaved:'Done', wfRecent:'Recent', wfLoaded:'Loaded', wfAll:'All', wfHistEmpty:'None of these yet', wfStartWhere:'Everything above is already set on the machine. Start it from Extract in the top bar, or from the group head.',
     rsTitle:'Shot feedback', afcTagManual:'manual', afcTagAuto:'auto', afcTagPaused:'paused', afcShort:'Flow cal', afcNoSerial:'Enter your DE1 serial number in the plugin settings first.', afcPaused:'Calibration is paused. Open the plugin and use Check again.', afcManualNote:'This profile uses its own manual value. It is written when the profile is loaded.', afcAutoNote:'Learned from this profile’s usable weighed shots. It is written when the profile is loaded.', afcAutoNone:'Auto has not learned a value for this profile yet. Pull a shot with the scale on.', mcalAfcOn:'Auto Flow Calibration sets this value for each profile when it is loaded. A change made here pauses it until you review it in the plugin.', afcTagOwn:'auto', afcTagHeld:'held', afcTagDry:'dry run', afcTagOff:'off', stopW:'Weight', stopV:'Volume', stopCommon:'Common values', plOpenPage:'Open plugin page', stopTitle:'Stop timing', stopOwnLbl:'Use this profile’s own values', stopHint:'Used while this profile is loaded; other profiles go back to the common values in Settings. Learning from shots moves these.', stopCommonNote:'The loaded profile uses its own: {a}', afcTitle:'Flow calibration (auto)', afcOpen:'Open plugin', afcOwn:'Set for this profile by Auto Flow Calibration.', afcOther:'Set from its last two weighed shots when this profile is loaded.', afcDry:'Dry run: worked out but not written to the machine.', afcOff:'Automatic flow calibration is off.', afcNone:'Nothing worked out for this profile yet.', afcWhyOther:'Left as it is: {r}', afcWhy_insufficient_history:'Left as it is: needs two weighed shots of this profile.', afcWhy_shots_disagree:'Left as it is: the last two shots disagree.', afcWhy_deadband:'Left as it is: already close enough.', afcWhy_external_override:'Left as it is: it was changed elsewhere.', afcWhy_no_scale_data:'Left as it is: the shots have no scale data.', afcWhy_profile_mismatch:'Left as it is: the shots were on another version of the profile.', afcWhy_machine_busy:'Left as it is: the machine was busy.', afcWhy_no_machine:'Left as it is: no machine connected.', afcWhy_non_de1_machine:'Left as it is: not a DE1.', afcWhy_insufficient_stable_region:'Left as it is: the shots had no steady stretch to measure.', ysVolume:'Profile stops at {a} ml', ysStep:'Profile stops at {a} g', ysTime:'Profile ends near {a} g', ysPast:'Last ended at {a} g', ysClock:'Profile ends at {n} s', rsTagChannel:'Channelling', rsTagCoarse:'Grind coarse', rsTagFine:'Grind fine', rsTagTemp:'Temperature off', rsVRanOut:'The profile ended before the target weight', rsMore:'Details', rsRanOut:'The profile\u2019s time ran out at {y}g ({p}% of {w}g)', rsRanOutFix:'Give the last step about {n}s more', rsRanOutWhy:'It was pouring about {f}g/s at the end, so {n}s more reaches the target.', rsRanOutTight:'Pressure sat at its limit, so less water came through than the profile asked. Change the grind first; lengthen the last step only if it still falls short.', rsRanOutYield:'Or, if it tasted good, set the yield to {y}g', rsRanOutYieldWhy:'That is what this profile pours in its time.', rsSetting:'Read the shot', rsSettingDesc:'When a shot ends, its pressure, flow and weight are checked right here, with no AI and no network. A yield or time that is off is marked on the last-shot card, and the full reading is in the shot log.',
+    fcalTitle:'Flow calibrator', fcalOpen:'Flow calibration', fcalEntryFit:'Worked out from this shot\u2019s scale data', fcalEntryNone:'Redraw this shot at another multiplier', fcalHistory:'Shots of this profile', fcalRecorded:'Recorded', fcalCurrent:'Current', fcalMachineFlow:'Machine flow', fcalWeightFlow:'Weight flow', fcalOriginal:'Original', fcalWindow:'Measured stretch', fcalPredicted:'Predicted', fcalRough:'rough: the stretch was not steady', fcalUsePred:'Use prediction', fcalValue:'Flow multiplier', fcalReset:'Reset', fcalNoFit:'No prediction from this shot.', fcalNoFit_missing_historical_multiplier:'No prediction: the shot did not record the multiplier it was pulled at (Decaid 0.9.5 or later records it).', fcalNoFit_no_scale_data:'No prediction: the shot has no scale data.', fcalNoFit_last_step_unknown:'No prediction: the last step of the shot is unknown.', fcalNoFit_insufficient_last_step:'No prediction: the last step was too short.', fcalNoFit_insufficient_last_step_evidence:'No prediction: the last step had no steady weighed stretch of 2 s or more.', fcalNoFit_out_of_range:'No prediction: the result was outside 0.35 to 2.0.', fcalNoFit_invalid_machine_timestamps:'No prediction: the shot\u2019s timing is broken.', fcalApplyAfc:'Apply to Manual', fcalAfcNote:'Auto Flow Calibration keeps this as the Manual value for {p} and writes it whenever that profile is loaded.', fcalAfcOther:'Load {p} first: the plugin takes a Manual value only for the profile loaded now.', fcalAfcSame:'Manual already holds this value.', fcalAfcBusy:'The plugin cannot take a value right now. Open it to see why.', fcalAfcNoView:'Could not read Auto Flow Calibration. Open the plugin to check it.', fcalAfcConfirm:'Set the Manual flow calibration of {p} to {v}?', fcalAfcSaved:'Manual {v} set for {p}', fcalAfcWaiting:'Manual {v} saved for {p}; written when the machine is idle', fcalAfcFailed:'The plugin did not confirm the change.', fcalNoCurrent:'Could not read the machine\u2019s current value.', fcalMachineSame:'The machine already has this value.', fcalMachineNote:'Saved to the machine, so every profile uses it.', fcalMachineAfc:'Saved to the machine. Auto Flow Calibration counts it as an outside change and pauses until you review it.',
     rsModeIcon:'On', rsModeOff:'Off',
    
     rsYield:'Yield {y}g (target {w}g)', rsYieldOnly:'Yield {y}g', rsStopOther:'The shot was stopped ({r}), so this weight says nothing about the grind', rsVShort:'It came up short of the target',
@@ -5527,6 +5576,7 @@ var I18N={
     wfStage_espresso:'에스프레소', wfStage_water:'온수', wfStage_steam:'스팀',
     wfSaved:'완료', wfRecent:'최근 워크플로우', wfLoaded:'불러왔습니다', wfAll:'전체', wfHistEmpty:'해당하는 기록이 없습니다', wfStartWhere:'위 내용은 이미 머신에 저장됐습니다. 상단의 추출 버튼이나 그룹헤드로 시작하세요.',
     rsTitle:'추출 피드백', afcTagManual:'수동', afcTagAuto:'자동', afcTagPaused:'멈춤', afcShort:'유량 보정', afcNoSerial:'먼저 플러그인 설정에 DE1 시리얼 번호를 넣으세요.', afcPaused:'보정이 멈췄습니다. 플러그인을 열어 Check again을 누르세요.', afcManualNote:'이 프로파일은 직접 정한 수동 값을 씁니다. 프로파일을 불러올 때 머신에 씁니다.', afcAutoNote:'이 프로파일의 쓸 만한 저울 샷으로 배운 값입니다. 프로파일을 불러올 때 머신에 씁니다.', afcAutoNone:'아직 이 프로파일로 배운 값이 없습니다. 저울을 켜고 추출해 보세요.', mcalAfcOn:'자동 유량 보정 플러그인이 프로파일을 불러올 때마다 이 값을 그 프로파일용 값으로 바꿉니다. 여기서 바꾸면 플러그인이 멈추고, 플러그인 화면에서 확인해야 다시 동작합니다.', afcTagOwn:'자동', afcTagHeld:'그대로', afcTagDry:'시험', afcTagOff:'꺼짐', stopW:'무게', stopV:'부피', stopCommon:'공통 값', plOpenPage:'플러그인 화면 열기', stopTitle:'추출 정지 배수', stopOwnLbl:'이 프로파일만의 값 사용', stopHint:'이 프로파일을 불러왔을 때만 쓰고, 다른 프로파일은 설정의 공통 값으로 돌아갑니다. 샷에서 배우는 자동 학습도 이 값을 움직입니다.', stopCommonNote:'불러온 프로파일은 자체 값 사용 중: {a}', afcTitle:'유량 보정 (자동)', afcOpen:'플러그인 열기', afcOwn:'Auto Flow Calibration이 이 프로파일에 맞춘 값입니다.', afcOther:'이 프로파일을 불러오면 최근 저울 샷 두 개로 맞춥니다.', afcDry:'시험 모드: 계산만 하고 머신에는 쓰지 않습니다.', afcOff:'자동 유량 보정이 꺼져 있습니다.', afcNone:'아직 이 프로파일로 계산한 값이 없습니다.', afcWhyOther:'그대로 둠: {r}', afcWhy_insufficient_history:'그대로 둠: 이 프로파일의 저울 샷이 두 개 필요합니다.', afcWhy_shots_disagree:'그대로 둠: 최근 두 샷의 결과가 서로 다릅니다.', afcWhy_deadband:'그대로 둠: 지금 값과 차이가 작습니다.', afcWhy_external_override:'그대로 둠: 다른 곳에서 값을 바꿨습니다.', afcWhy_no_scale_data:'그대로 둠: 샷에 저울 기록이 없습니다.', afcWhy_profile_mismatch:'그대로 둠: 샷이 다른 버전의 프로파일입니다.', afcWhy_machine_busy:'그대로 둠: 머신이 사용 중이었습니다.', afcWhy_no_machine:'그대로 둠: 머신이 연결돼 있지 않습니다.', afcWhy_non_de1_machine:'그대로 둠: DE1이 아닙니다.', afcWhy_insufficient_stable_region:'그대로 둠: 샷에 쟴 만한 안정 구간이 없습니다.', ysVolume:'프로파일 {a}ml에서 멈춤', ysStep:'프로파일 {a}g에서 멈춤', ysTime:'프로파일 끝 약 {a}g', ysPast:'지난번 {a}g에서 끝남', ysClock:'프로파일 {n}초에 끝', rsTagChannel:'채널링', rsTagCoarse:'분쇄 굵음', rsTagFine:'분쇄 고움', rsTagTemp:'온도 이탈', rsVRanOut:'목표 무게 전에 프로파일이 끝났습니다', rsMore:'자세히', rsRanOut:'프로파일 시간이 끝나 {y}g에서 멈췄습니다 (목표 {w}g, {p}%)', rsRanOutFix:'마지막 단계를 약 {n}초 늘리세요', rsRanOutWhy:'끝날 때 초당 약 {f}g씩 나오고 있었으니 {n}초를 더 주면 목표에 닿습니다.', rsRanOutTight:'압력이 상한에 걸려 물이 프로파일 요구만큼 나오지 못했습니다. 먼저 분쇄를 바꿔 보고, 그래도 모자라면 마지막 단계를 늘리세요.', rsRanOutYield:'또는 맛이 좋았다면 추출량을 {y}g으로', rsRanOutYieldWhy:'이 프로파일이 정해진 시간에 내리는 양입니다.', rsSetting:'추출 후 분석', rsSettingDesc:'샷이 끝나면 압력·유량·무게 기록을 이 기기에서 바로 분석합니다(AI·인터넷을 쓰지 않음). 추출량이나 시간이 벗어나면 이전 샷 카드에 작게 표시되고, 자세한 내용은 샷 기록에서 볼 수 있습니다.',
+    fcalTitle:'유량 보정 계산기', fcalOpen:'유량 보정', fcalEntryFit:'이 샷의 저울 기록으로 계산한 값', fcalEntryNone:'다른 보정값으로 이 샷을 다시 그려 봅니다', fcalHistory:'이 프로파일의 샷', fcalRecorded:'추출 당시', fcalCurrent:'현재', fcalMachineFlow:'머신 유량', fcalWeightFlow:'무게 유량', fcalOriginal:'원래 기록', fcalWindow:'계산 구간', fcalPredicted:'예측값', fcalRough:'참고용: 구간이 고르지 않았습니다', fcalUsePred:'예측값 쓰기', fcalValue:'유량 보정값', fcalReset:'되돌리기', fcalNoFit:'이 샷으로는 예측할 수 없습니다.', fcalNoFit_missing_historical_multiplier:'예측 불가: 추출 당시의 보정값이 기록되지 않은 샷입니다(Decaid 0.9.5부터 기록).', fcalNoFit_no_scale_data:'예측 불가: 저울 기록이 없는 샷입니다.', fcalNoFit_last_step_unknown:'예측 불가: 샷의 마지막 단계를 알 수 없습니다.', fcalNoFit_insufficient_last_step:'예측 불가: 마지막 단계가 너무 짧습니다.', fcalNoFit_insufficient_last_step_evidence:'예측 불가: 마지막 단계에 2초 이상 고르게 무게가 늘어난 구간이 없습니다.', fcalNoFit_out_of_range:'예측 불가: 결과가 0.35~2.0 밖입니다.', fcalNoFit_invalid_machine_timestamps:'예측 불가: 샷의 시간 기록이 깨져 있습니다.', fcalApplyAfc:'수동 값으로 적용', fcalAfcNote:'자동 유량 보정 플러그인이 이 값을 {p}의 수동 값으로 두고, 이 프로파일을 불러올 때마다 머신에 씁니다.', fcalAfcOther:'먼저 {p} 프로파일을 불러오세요. 플러그인은 지금 불러온 프로파일의 수동 값만 받습니다.', fcalAfcSame:'수동 값이 이미 이 값입니다.', fcalAfcBusy:'플러그인이 지금은 값을 받을 수 없습니다. 플러그인을 열어 이유를 확인하세요.', fcalAfcNoView:'자동 유량 보정 플러그인을 읽지 못했습니다. 플러그인을 열어 확인하세요.', fcalAfcConfirm:'{p}의 수동 유량 보정을 {v}로 정할까요?', fcalAfcSaved:'{p} 수동 {v}로 정했습니다', fcalAfcWaiting:'{p} 수동 {v}를 저장했습니다. 머신이 쉬는 상태가 되면 씁니다', fcalAfcFailed:'플러그인이 변경을 확인해 주지 않았습니다.', fcalNoCurrent:'머신의 현재 값을 읽지 못했습니다.', fcalMachineSame:'머신이 이미 이 값입니다.', fcalMachineNote:'머신에 저장되어 모든 프로파일에 쓰입니다.', fcalMachineAfc:'머신에 저장됩니다. 자동 유량 보정 플러그인은 이를 외부 변경으로 보고, 플러그인 화면에서 확인할 때까지 멈춥니다.',
     rsModeIcon:'사용', rsModeOff:'사용 안 함',
    
     rsYield:'추출량 {y}g (목표 {w}g)', rsYieldOnly:'추출량 {y}g', rsStopOther:'샷이 도중에 멈춰({r}) 이번 무게로는 분쇄를 판단할 수 없습니다', rsVShort:'목표보다 적게 나왔습니다',
@@ -12173,6 +12223,288 @@ function afcOpen(){ return openPluginFromSettings(AFC_ID,'Auto Flow Calibration'
 var AFC_WHY=['insufficient_history','shots_disagree','deadband','external_override','no_scale_data',
   'profile_mismatch','machine_busy','no_machine','non_de1_machine','insufficient_stable_region'];
 function afcWhy(r){ return AFC_WHY.indexOf(r)>=0?t('afcWhy_'+r):t('afcWhyOther').replace('{r}',r); }
+// ── Flow calibrator ─────────────────────────────────────────────────
+// A shot pulled with the scale on says how far the machine's flow estimate
+// was from what reached the cup. The shot records the multiplier it was
+// pulled at (workflow.machine.flowCalibration), so its flow divided by that
+// is the pump's raw estimate, and the multiplier that makes it match the
+// cup is worked out the way Auto Flow Calibration 2.x does it
+// (fixed_zero_lag_v2): one-second windows every half second over the last
+// extraction step, weighted down where the pressure moves, fitted with a
+// Huber regression. Only a prediction: nothing is written until asked.
+var FCAL_MIN=0.35, FCAL_MAX=2.0, FCAL_STEP=0.005, AFC_VIEW_MS=8000;
+var _fcal=null;
+function fcTs(v){
+  if(typeof v==='number'&&isFinite(v)) return Math.abs(v)>1e11?v/1000:v;
+  if(typeof v!=='string'||!v) return null;
+  var n=Date.parse(v); return isFinite(n)?n/1000:null; }
+function fcAt(rows,time,f,maxGap){
+  for(var i=0;i+1<rows.length;i++){ var a=rows[i], b=rows[i+1];
+    if(time<a.ts||time>b.ts) continue;
+    if(b.ts<=a.ts||b.ts-a.ts>maxGap) return null;
+    if(!isFinite(a[f])||!isFinite(b[f])) return null;
+    return a[f]+(time-a.ts)/(b.ts-a.ts)*(b[f]-a[f]); }
+  return null; }
+function fcMean(rows,start,end,f,maxGap){
+  var pts=[{ts:start,v:fcAt(rows,start,f,maxGap)}];
+  rows.forEach(function(r){ if(r.ts>start&&r.ts<end) pts.push({ts:r.ts,v:r[f]}); });
+  pts.push({ts:end,v:fcAt(rows,end,f,maxGap)});
+  var sum=0;
+  for(var i=0;i<pts.length;i++){
+    if(pts[i].v==null||!isFinite(pts[i].v)) return null;
+    if(i){ var dt=pts[i].ts-pts[i-1].ts; if(!(dt>0)||dt>maxGap) return null; sum+=dt*(pts[i].v+pts[i-1].v)/2; } }
+  return sum/(end-start); }
+function fcMedian(v){ var s=v.slice().sort(function(a,b){ return a-b; }); return s[Math.floor(s.length/2)]; }
+function fcRegress(rows){
+  var w=rows.map(function(r){ return r.w; }), m=1;
+  var delta=Math.max(0.2,fcMedian(rows.map(function(r){ return r.y; }))*0.1);
+  for(var it=0;it<12;it++){ var num=0, den=0;
+    rows.forEach(function(r,i){ num+=w[i]*r.x*r.y; den+=w[i]*r.x*r.x; });
+    m=num/den;
+    w=rows.map(function(r){ return r.w*Math.min(1,delta/Math.max(1e-9,Math.abs(r.y-m*r.x))); }); }
+  var loss=0, norm=0;
+  rows.forEach(function(r){ var e=Math.abs(r.y-m*r.x);
+    loss+=r.w*(e<=delta?e*e/2:delta*(e-delta/2)); norm+=r.w*r.y*r.y; });
+  return {multiplier:m, loss:norm>0?loss/norm:Infinity}; }
+function fcalRecorded(s){
+  var v=s&&s.workflow&&s.workflow.machine&&s.workflow.machine.flowCalibration;
+  return (typeof v==='number'&&isFinite(v)&&v>0)?v:null; }
+function flowFitShot(s){
+  function fail(r){ return {fitted:false, reason:r}; }
+  var rec=fcalRecorded(s); if(rec==null) return fail('missing_historical_multiplier');
+  var ms=(s&&Array.isArray(s.measurements))?s.measurements:[];
+  var scale=[], seen={};
+  ms.forEach(function(p){ var sc=p&&p.scale; if(!sc) return;
+    var ts=fcTs(sc.timestamp); if(ts==null||seen[ts]) return;
+    if(!isFinite(sc.weight)||!isFinite(sc.weightFlow)) return;
+    seen[ts]=1; scale.push({ts:ts,weight:+sc.weight,weightFlow:+sc.weightFlow}); });
+  scale.sort(function(a,b){ return a.ts-b.ts; });
+  if(scale.length<3) return fail('no_scale_data');
+  var mac=[];
+  for(var i=0;i<ms.length;i++){ var mm=ms[i]&&ms[i].machine; if(!mm) continue;
+    var ts=fcTs(mm.timestamp);
+    if(ts==null||(mac.length&&ts<=mac[mac.length-1].ts)) return fail('invalid_machine_timestamps');
+    mac.push({ts:ts,flow:mm.flow,pressure:mm.pressure,frame:mm.profileFrame,
+      esp:mm.state==='espresso'||!!(mm.state&&mm.state.state==='espresso')}); }
+  var last=mac.length-1; while(last>=0&&!mac[last].esp) last--;
+  if(last<0||mac[last].frame!==Math.floor(mac[last].frame)) return fail('last_step_unknown');
+  var frame=mac[last].frame, first=last;
+  while(first>0&&mac[first-1].esp&&mac[first-1].frame===frame) first--;
+  var step=mac.slice(first,last+1);
+  if(step.length<3||step.some(function(m){ return !isFinite(m.flow)||!isFinite(m.pressure); })) return fail('insufficient_last_step');
+  var t0=step[0].ts, tN=step[step.length-1].ts, blocks=[];
+  for(var a=t0;a+1<=tN;a+=0.5){ var b=a+1;
+    var flow=fcMean(step,a,b,'flow',0.5); if(!(flow>=0.3)) continue;
+    var pr=[fcAt(step,a,'pressure',0.5)];
+    step.forEach(function(m){ if(m.ts>a&&m.ts<b) pr.push(m.pressure); });
+    pr.push(fcAt(step,b,'pressure',0.5));
+    if(pr.some(function(p){ return p==null||!isFinite(p); })) continue;
+    var range=Math.max.apply(null,pr)-Math.min.apply(null,pr);
+    var w0=fcAt(scale,a,'weight',1), w1=fcAt(scale,b,'weight',1), y=fcMean(scale,a,b,'weightFlow',1);
+    if(!(w0>=5)||!(w1>w0)||!(y>=0.3)) continue;
+    blocks.push({start:a,end:b,x:flow/rec,y:y,w:1/(1+Math.pow(range/0.5,2))}); }
+  var cover=0; blocks.forEach(function(bk,i){ cover+=(i&&bk.start<blocks[i-1].end)?bk.end-blocks[i-1].end:1; });
+  if(blocks.length<3||cover<2) return fail('insufficient_last_step_evidence');
+  var fit=fcRegress(blocks);
+  if(!isFinite(fit.multiplier)||fit.multiplier<FCAL_MIN||fit.multiplier>FCAL_MAX) return fail('out_of_range');
+  var pw=blocks.reduce(function(sum,bk){ return sum+bk.w; },0)/blocks.length, warn=[];
+  if(fit.loss>0.02) warn.push('high_residual');
+  if(pw<0.5) warn.push('pressure_transitions_dominate');
+  return {fitted:true, multiplier:fit.multiplier, frame:frame, blocks:blocks.length,
+    windowStart:blocks[0].start-mac[0].ts, windowEnd:blocks[blocks.length-1].end-mac[0].ts, warnings:warn}; }
+function fcalPreviewFlow(flow,rec,value){ return (rec>0&&value>0)?flow*value/rec:flow; }
+function fcalRound(v){ return Math.round(v*1000)/1000; }
+function fcalX(v){ return (v==null||!isFinite(v))?'\u2014':'\u00d7'+(+v).toFixed(3); }
+// The shot log offers it under the chart, with the prediction on the button.
+function fcalEntryHtml(s){
+  if(!s||!s.measurements||!s.measurements.length) return '';
+  var f=flowFitShot(s);
+  return '<div class="fcal-entry"><button type="button" class="m-btn" onclick="openFlowCalFor(\''+escapeAttr(String(s.id))+'\')">'
+    +escapeHtml(t('fcalOpen'))+(f.fitted?' <b>'+escapeHtml(fcalX(f.multiplier))+'</b>':'')+'</button>'
+    +'<span>'+escapeHtml(f.fitted?t('fcalEntryFit'):t('fcalEntryNone'))+'</span></div>'; }
+function openFlowCalFor(id){ var s=slFull[id]||(slSel&&slSel.id===id?slSel:null); if(s) return openFlowCal(s); }
+function fcalAfcOn(){ return afcIsV2(_afc)&&_afc.enabled===true; }
+function fcalProfileTitle(s){ return String((s&&s.workflow&&s.workflow.profile&&s.workflow.profile.title)||''); }
+function fcalLoadCurrent(){
+  var F=_fcal; if(!F) return Promise.resolve();
+  if(fcalAfcOn()){
+    return api('GET','/api/v1/plugins/'+AFC_ID+'/view',null,AFC_VIEW_MS).then(function(v){
+      if(_fcal!==F) return; F.view=(v&&typeof v==='object')?v:null;
+      F.current=(F.view&&isFinite(F.view.value)&&F.view.value>0)?+F.view.value:null; },
+      function(){ if(_fcal===F){ F.view=null; F.current=null; } }); }
+  return api('GET','/api/v1/machine/calibration').then(function(r){
+    if(_fcal!==F) return;
+    F.current=(r&&isFinite(r.flowMultiplier)&&r.flowMultiplier>0)?+r.flowMultiplier:null;
+    if(F.current!=null){ _mcal.cur=F.current; _mcal.known=true; } },
+    function(){ if(_fcal===F) F.current=null; }); }
+function openFlowCal(s){
+  var keep=_fcal&&_fcal.value;
+  _fcal={shot:s, rec:fcalRecorded(s), fit:flowFitShot(s), current:null, view:null, value:null, busy:false, msg:''};
+  var F=_fcal;
+  document.getElementById('fcalOverlay').classList.add('show'); ovSync();
+  renderFlowCal();
+  return fcalLoadCurrent().then(function(){
+    if(_fcal!==F) return;
+    var start=keep||F.current||F.rec||1;
+    F.value=fcalRound(Math.max(FCAL_MIN,Math.min(FCAL_MAX,start))); F.start=F.value;
+    renderFlowCal(); }); }
+function closeFlowCal(){ _fcal=null; var ov=document.getElementById('fcalOverlay'); if(ov){ ov.classList.remove('show','primed'); ovSync(); } }
+function fcalPickShot(id){
+  var F=_fcal; if(!F) return;
+  var hit=slFull[id];
+  var p=hit?Promise.resolve(hit):api('GET','/api/v1/shots/'+encodeURIComponent(id));
+  return p.then(function(s){ if(_fcal!==F||!s) return;
+    if(s.measurements&&s.measurements.length) slFull[s.id]=s;
+    F.shot=s; F.rec=fcalRecorded(s); F.fit=flowFitShot(s); F.msg=''; renderFlowCal(); }).catch(function(){}); }
+function fcalSetValue(v){
+  var F=_fcal; if(!F||!isFinite(v)) return;
+  F.value=fcalRound(Math.max(FCAL_MIN,Math.min(FCAL_MAX,+v))); F.msg='';
+  fcalRefresh(); }
+function fcalStep(d){ if(_fcal&&_fcal.value!=null) fcalSetValue(_fcal.value+d); }
+function fcalReset(){ var F=_fcal; if(F) fcalSetValue(F.current||F.rec||1); }
+function fcalUsePrediction(){ var F=_fcal; if(F&&F.fit&&F.fit.fitted) fcalSetValue(F.fit.multiplier); }
+function fcalKeypad(){
+  var F=_fcal; if(!F||F.value==null) return;
+  openKeypadFor({ value:F.value, dp:3, min:FCAL_MIN, max:FCAL_MAX, title:t('fcalValue'), unit:'',
+    onOk:function(x){ fcalSetValue(x); } }); }
+// The plugin keeps a Manual value per profile and writes it when that profile
+// is loaded, and it only takes one for the profile loaded now. Without the
+// plugin the value goes to the machine, where it applies to every profile.
+function fcalApplyInfo(){
+  var F=_fcal; if(!F||F.value==null) return {target:'machine',can:false,note:''};
+  if(fcalAfcOn()){
+    var v=F.view, pf=v&&v.profile, title=fcalProfileTitle(F.shot);
+    if(!v||!pf) return {target:'afc',can:false,note:t('fcalAfcNoView')};
+    if(pf.title!==title) return {target:'afc',can:false,note:t('fcalAfcOther').replace('{p}',title||'\u2014')};
+    if(pf.mode==='manual'&&isFinite(pf.manualValue)&&fcalRound(pf.manualValue)===F.value) return {target:'afc',can:false,note:t('fcalAfcSame')};
+    if(v.canSetMode!==true) return {target:'afc',can:false,note:t('fcalAfcBusy')};
+    return {target:'afc',can:true,note:t('fcalAfcNote').replace('{p}',title)}; }
+  if(F.current==null) return {target:'machine',can:false,note:t('fcalNoCurrent')};
+  if(fcalRound(F.current)===F.value) return {target:'machine',can:false,note:t('fcalMachineSame')};
+  return {target:'machine',can:true,note:t(afcWrites(_afc)?'fcalMachineAfc':'fcalMachineNote')}; }
+function fcalApply(){
+  var F=_fcal, info=fcalApplyInfo(); if(!F||!info.can||F.busy) return Promise.resolve();
+  var val=F.value, title=fcalProfileTitle(F.shot);
+  var q=info.target==='afc'?t('fcalAfcConfirm').replace('{p}',title).replace('{v}',fcalX(val))
+    :t('mcalConfirm').replace('{a}',F.current.toFixed(3)).replace('{b}',val.toFixed(3));
+  return laConfirm({title:q,ok:t(info.target==='afc'?'fcalApplyAfc':'mcalSave')}).then(function(yes){
+    if(!yes||_fcal!==F) return;
+    F.busy=true; fcalRefresh();
+    var w=info.target==='afc'
+      ?api('POST','/api/v1/plugins/'+AFC_ID+'/mode',{mode:'manual',value:val,profileKey:F.view.profile.key,context:F.view.context},30000)
+        .then(function(r){ if(!r||r.saved!==true) throw new Error(t('fcalAfcFailed'));
+          F.msg=t(r.waiting?'fcalAfcWaiting':'fcalAfcSaved').replace('{p}',title).replace('{v}',fcalX(val));
+          toast(F.msg,'ok'); afcLoad(); })
+      :api('POST','/api/v1/machine/calibration',{flowMultiplier:val}).then(function(){
+          _mcal.cur=val; _mcal.next=null; F.msg=t('mcalSaved'); toast(F.msg,'ok'); });
+    return w.catch(function(e){
+        F.msg=needsApp(e)?t('machineViaApp'):t('saveFailed')+' '+(e&&e.message&&!e.status?e.message:apiErrorText(e));
+        toast(F.msg,'err'); })
+      .then(function(){ if(_fcal!==F) return; return fcalLoadCurrent(); })
+      .then(function(){ if(_fcal!==F) return; F.busy=false; renderFlowCal(); }); }); }
+function fcalShotRows(){
+  var F=_fcal, title=fcalProfileTitle(F.shot);
+  var rows=(shotList||[]).filter(function(x){ return fcalProfileTitle(x)===title; });
+  if(!rows.some(function(x){ return x.id===F.shot.id; })) rows.unshift(F.shot);
+  return rows.slice(0,40).map(function(x){
+    var an=x.annotations||{}, c=(x.workflow&&x.workflow.context)||{};
+    var dose=an.actualDoseWeight!=null?an.actualDoseWeight:c.targetDoseWeight, yld=an.actualYield!=null?an.actualYield:c.targetYield;
+    var rec=fcalRecorded(x);
+    return '<button type="button" class="fcal-row'+(x.id===F.shot.id?' on':'')+'" onclick="fcalPickShot(\''+escapeAttr(String(x.id))+'\')">'
+      +'<span class="d">'+escapeHtml(fmtShotDate(x))+'</span>'
+      +'<span class="y">'+(dose!=null?escapeHtml((+dose).toFixed(1))+' g':'')+(yld!=null?' \u2192 '+escapeHtml((+yld).toFixed(1))+' g':'')+'</span>'
+      +'<span class="m">'+(rec!=null?escapeHtml(fcalX(rec)):'')+'</span></button>'; }).join(''); }
+function fcalModeTag(){
+  if(!fcalAfcOn()) return '';
+  var pf=_fcal.view&&_fcal.view.profile;
+  return '<span class="fcal-tag">AutoCal'+(pf?' \u00b7 '+escapeHtml(t(pf.mode==='manual'?'afcTagManual':'afcTagAuto')):'')+'</span>'; }
+function renderFlowCal(){
+  var F=_fcal, body=document.getElementById('fcalBody'); if(!F||!body) return;
+  var s=F.shot, st=splitTitle(fcalProfileTitle(s)||'Shot'), stats=shotStats(s), an=s.annotations||{}, c=(s.workflow&&s.workflow.context)||{};
+  var dose=an.actualDoseWeight!=null?an.actualDoseWeight:c.targetDoseWeight;
+  var yld=an.actualYield!=null?an.actualYield:(stats.weight!=null?stats.weight:c.targetYield);
+  var sub=[fmtShotDate(s), stats.seconds?stats.seconds.toFixed(1)+' s':'',
+    (dose!=null?(+dose).toFixed(1)+' g':'')+(yld!=null?' \u2192 '+(+yld).toFixed(1)+' g':'')].filter(Boolean).join(' \u00b7 ');
+  var fit=F.fit;
+  body.innerHTML='<div class="fcal">'
+    +'<div class="fcal-list"><div class="fcal-list-h">'+escapeHtml(t('fcalHistory'))+'</div>'+fcalShotRows()+'</div>'
+    +'<div class="fcal-main">'
+      +'<div class="fcal-head"><div><div class="fcal-title">'+escapeHtml(st.name)+'</div><div class="fcal-sub">'+escapeHtml(sub)+'</div></div>'
+        +'<div class="fcal-vals"><div><small>'+escapeHtml(t('fcalRecorded'))+'</small><b>'+escapeHtml(fcalX(F.rec))+'</b></div>'
+        +'<div><small>'+escapeHtml(t('fcalCurrent'))+'</small><b>'+escapeHtml(fcalX(F.current))+'</b></div></div></div>'
+      +'<div class="fcal-chart"><canvas id="fcalCurve"></canvas></div>'
+      +'<div class="fcal-legend"><span class="lf">'+escapeHtml(t('fcalMachineFlow'))+' <small>ml/s</small></span>'
+        +'<span class="lw">'+escapeHtml(t('fcalWeightFlow'))+' <small>g/s</small></span>'
+        +'<span class="lo">'+escapeHtml(t('fcalOriginal'))+'</span>'
+        +(fit.fitted?'<span class="lz">'+escapeHtml(t('fcalWindow'))+'</span>':'')+'</div>'
+      +'<div class="fcal-pred">'+(fit.fitted
+        ?'<span>'+escapeHtml(t('fcalPredicted'))+' <b>'+escapeHtml(fcalX(fit.multiplier))+'</b>'
+          +(fit.warnings.length?' <em>'+escapeHtml(t('fcalRough'))+'</em>':'')+'</span>'
+          +'<button type="button" class="m-btn" onclick="fcalUsePrediction()">'+escapeHtml(t('fcalUsePred'))+'</button>'
+        :'<span>'+escapeHtml(t('fcalNoFit_'+fit.reason)!=='fcalNoFit_'+fit.reason?t('fcalNoFit_'+fit.reason):t('fcalNoFit'))+'</span>')+'</div>'
+      +'<div class="fcal-mult"><span class="k">'+escapeHtml(t('fcalValue'))+'</span>'
+        +'<button type="button" class="fcal-big" id="fcalVal" onclick="fcalKeypad()"></button><span class="fcal-pct" id="fcalPct"></span>'
+        +'<button type="button" class="m-btn fcal-reset" onclick="fcalReset()">'+escapeHtml(t('fcalReset'))+'</button></div>'
+      +'<div class="ep-slider-row fcal-slider"><button type="button" class="ms-btn" onclick="fcalStep(-'+FCAL_STEP+')">\u2212</button>'
+        +'<input type="range" id="fcalRange" min="'+FCAL_MIN+'" max="'+FCAL_MAX+'" step="0.001" oninput="fcalSetValue(+this.value)" aria-label="'+escapeAttr(t('fcalValue'))+'">'
+        +'<button type="button" class="ms-btn" onclick="fcalStep('+FCAL_STEP+')">+</button></div>'
+      +'<div class="fcal-scale"><span>'+FCAL_MIN.toFixed(3)+'</span><span>'+FCAL_MAX.toFixed(3)+'</span></div>'
+      +'<div class="fcal-foot"><span id="fcalNote"></span><button type="button" class="m-btn primary" id="fcalApply" onclick="fcalApply()"></button></div>'
+    +'</div></div>';
+  var tag=document.getElementById('fcalTag'); if(tag) tag.innerHTML=fcalModeTag();
+  fcalRefresh(); }
+function fcalRefresh(){
+  var F=_fcal; if(!F) return;
+  var v=F.value, el=document.getElementById('fcalVal'); if(el) el.textContent=fcalX(v);
+  var pct=document.getElementById('fcalPct');
+  if(pct){ var base=F.rec||F.current; pct.textContent=(v!=null&&base)?((v>=base?'+':'')+((v/base-1)*100).toFixed(1)+'%'):''; }
+  var rg=document.getElementById('fcalRange'); if(rg&&v!=null) rg.value=v;
+  var info=fcalApplyInfo(), btn=document.getElementById('fcalApply'), note=document.getElementById('fcalNote');
+  if(btn){ btn.textContent=t(info.target==='afc'?'fcalApplyAfc':'mcalSave'); btn.disabled=!info.can||F.busy; }
+  if(note) note.textContent=F.msg||info.note;
+  var cv=document.getElementById('fcalCurve'); if(cv) fcalDraw(cv); }
+function fcalDraw(canvas){
+  var F=_fcal; if(!F) return;
+  var dpr=window.devicePixelRatio||1, r=canvas.getBoundingClientRect();
+  if(!r.width) r={width:canvas.width||600,height:canvas.height||260};
+  canvas.width=r.width*dpr; canvas.height=r.height*dpr;
+  var ctx=canvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  var W=r.width, H=r.height; ctx.clearRect(0,0,W,H);
+  var m=shotSlice(F.shot); if(m.length<2) return;
+  var night=document.body.classList.contains('night');
+  var t0=fcTs((m[0].machine||{}).timestamp)||0, rec=F.rec, val=F.value||rec;
+  var pts=m.map(function(p){ var mc=p.machine||{}, sc=p.scale||{};
+    return {x:(fcTs(mc.timestamp)||t0)-t0, f:isFinite(mc.flow)?+mc.flow:null,
+      w:isFinite(sc.weightFlow)?+sc.weightFlow:null}; });
+  var span=Math.max(1,pts[pts.length-1].x), top=4;
+  pts.forEach(function(p){
+    if(p.f!=null) top=Math.max(top,p.f,fcalPreviewFlow(p.f,rec,val));
+    if(p.w!=null) top=Math.max(top,Math.min(p.w,12)); });
+  top=Math.ceil(top);
+  var L=30, R=10, T=10, B=22, PW=W-L-R, PH=H-T-B;
+  function X(x){ return L+x/span*PW; }
+  function Y(y){ return T+PH-Math.max(0,Math.min(y,top))/top*PH; }
+  ctx.font='11px Inter,system-ui,sans-serif'; ctx.fillStyle=night?'rgba(255,255,255,.55)':'rgba(40,30,70,.55)';
+  ctx.strokeStyle=night?'rgba(255,255,255,.07)':'rgba(139,92,246,.10)'; ctx.lineWidth=1;
+  ctx.textAlign='right'; ctx.textBaseline='middle';
+  var yStep=top>8?2:1;
+  for(var gy=0;gy<=top;gy+=yStep){ ctx.beginPath(); ctx.moveTo(L,Y(gy)); ctx.lineTo(L+PW,Y(gy)); ctx.stroke(); ctx.fillText(String(gy),L-6,Y(gy)); }
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  var xStep=span>40?10:5;
+  for(var gx=0;gx<=span;gx+=xStep){ ctx.beginPath(); ctx.moveTo(X(gx),T); ctx.lineTo(X(gx),T+PH); ctx.stroke(); ctx.fillText(gx+'s',X(gx),T+PH+5); }
+  if(F.fit&&F.fit.fitted){
+    var mt0=null; (F.shot.measurements||[]).some(function(p){ if(p&&p.machine){ mt0=fcTs(p.machine.timestamp); return true; } return false; });
+    var off=(mt0!=null?mt0:t0)-t0;
+    ctx.fillStyle=hexA(SERIES.flow,night?0.10:0.08);
+    ctx.fillRect(X(F.fit.windowStart+off),T,Math.max(0,X(F.fit.windowEnd+off)-X(F.fit.windowStart+off)),PH); }
+  function line(get,color,dash,width){
+    ctx.beginPath(); var on=false;
+    pts.forEach(function(p){ var y=get(p); if(y==null){ on=false; return; }
+      if(on) ctx.lineTo(X(p.x),Y(y)); else { ctx.moveTo(X(p.x),Y(y)); on=true; } });
+    ctx.setLineDash(dash||[]); ctx.strokeStyle=color; ctx.lineWidth=width||2; ctx.stroke(); ctx.setLineDash([]); }
+  line(function(p){ return p.f; },night?'rgba(255,255,255,.45)':'rgba(60,50,90,.45)',[5,4],1.5);
+  line(function(p){ return p.w; },SERIES.wflow,null,2);
+  line(function(p){ return p.f==null?null:fcalPreviewFlow(p.f,rec,val); },SERIES.flow,null,2.2); }
 // ── Plugin surfaces ─────────────────────────────────────────────────
 // A plugin that declares an http `skin` endpoint answers it with small fixed
 // kinds of UI, the contract Streamline defines (docs/plugin-surfaces.md in
@@ -21984,6 +22316,7 @@ function renderShotDetail(s){ var wrap=document.getElementById('slDetail'); if(s
       +metric(stats.peakPressure?stats.peakPressure.toFixed(1):null,t('peak')+' bar')
       +metric(stats.volume!=null?stats.volume.toFixed(1):null,t('volume')+' ml')
     +'</div>'
+    +fcalEntryHtml(s)
     +'</div>'
     +'<div class="sl-edit">'
     +shotReadLogHtml(s)
