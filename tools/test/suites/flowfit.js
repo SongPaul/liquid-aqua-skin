@@ -175,3 +175,17 @@ test('the shot log offers the calibrator for a weighed shot', function (T) {
   T.ok(h.indexOf('×1.200') >= 0, 'prediction on the button');
   T.eq(fcalEntryHtml(ffShot({ noScale: true })).indexOf('×'), -1, 'no prediction without a scale');
 });
+
+test('the calibrator opens in front of the shot log', function (T) {
+  var ans = {}; ans['GET /api/v1/machine/calibration'] = { flowMultiplier: 1.0 };
+  var page = document.getElementById('shotLogPage'), was = page.classList.contains('show');
+  page.classList.add('show');
+  return ffRun(null, ans, function () {
+    return openFlowCal(ffShot()).then(function () { return ffWait(400); }).then(function () {
+      var r = document.querySelector('#fcalOverlay .modal').getBoundingClientRect();
+      var hit = document.elementFromPoint(r.left + r.width / 2, r.top + 30);
+      T.ok(hit && !!hit.closest('#fcalOverlay'), 'the calibrator is on top, got ' + (hit && (hit.id || hit.className)));
+    });
+  }).then(function () { if (!was) page.classList.remove('show'); },
+          function (e) { if (!was) page.classList.remove('show'); throw e; });
+});
